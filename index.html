@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,2462 +8,47 @@
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Mulish:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    /* =========================================================================
-       Design tokens adapted from grundschule-fichtelgebirge.de
-       (calm white layout, Bitter serif headings, Mulish sans body, dark navy
-       ink, blue primary, soft green/cream/yellow editorial bands, rounded
-       figure cards, pill buttons and pill tabs - zero school branding).
-       ========================================================================= */
-    :root {
-      --background: #FFFFFF;
-      --foreground: #22293F;
-      --card: #FFFFFF;
-      --card-foreground: #22293F;
-      --muted: #F6F7F9;
-      --muted-foreground: #4F5B70;
-      --border: #DADDE4;
-      --input: #ECEEF2;
-      --ring: #1F6198;
-
-      /* Palette scales */
-      --cream-50: #FBF6EC;
-      --cream-200: #F1E8D6;
-
-      --blue-50: #EEF5FC;
-      --blue-100: #DCEBF8;
-      --blue-200: #BCD9F1;
-      --blue-500: #3B87C0;
-      --blue-700: #1F6198;
-      --blue-800: #1A4F7D;
-
-      --green-50: #EEF7EC;
-      --green-100: #DDEFCD;
-      --green-300: #A5D07A;
-      --green-600: #557F22;
-      --green-700: #44681B;
-      --green-800: #345016;
-
-      --yellow-50: #FFF8E1;
-      --yellow-100: #FFEFC0;
-      --yellow-200: #FFE08A;
-      --yellow-700: #5A4304;
-
-      --orange-50: #FFF0E8;
-      --orange-100: #FFE2D4;
-      --orange-600: #B84D2B;
-      --orange-700: #702E19;
-
-      /* Illustration tokens */
-      --ill-ink: #22293F;
-      --ill-yellow: #FCD97A;
-      --ill-mint: #A7D4BD;
-      --ill-salmon: #F3A594;
-      --ill-sky: #A8C4E8;
-      --ill-fir: #5FAA90;
-      --ill-slate: #7185A5;
-      --ill-paper: #FFFDF7;
-
-      /* Typography & layout */
-      --font-heading: 'Bitter', Georgia, Cambria, serif;
-      --font-sans: 'Mulish', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
-      --measure: 68ch;
-      --tracking-display: 0.012em;
-      --radius-card: 1.25rem;
-      --radius-photo: 2rem;
-      --shadow-card: 0 1px 2px rgba(34, 41, 63, 0.06), 0 8px 24px rgba(34, 41, 63, 0.06);
-      --shadow-hover: 0 2px 6px rgba(34, 41, 63, 0.09), 0 14px 32px rgba(34, 41, 63, 0.10);
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      background-color: var(--background);
-      color: var(--foreground);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.68;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      overflow-x: clip;
-    }
-
-    img, svg {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: var(--blue-700);
-      text-underline-offset: 0.22em;
-      text-decoration-thickness: 1.5px;
-      transition: color 0.18s var(--ease-out);
-    }
-
-    a:hover {
-      color: var(--blue-800);
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--ring);
-      outline-offset: 2px;
-      border-radius: 4px;
-    }
-
-    .skip-link {
-      position: fixed;
-      top: 0.75rem;
-      left: 0.75rem;
-      z-index: 300;
-      padding: 0.75rem 1.25rem;
-      background: var(--foreground);
-      color: var(--background);
-      font-weight: 700;
-      font-size: 0.875rem;
-      text-decoration: none;
-      transform: translateY(-6rem);
-      transition: transform 0.2s var(--ease-out);
-    }
-
-    .skip-link:focus {
-      transform: translateY(0);
-    }
-
-    /* Typography helpers */
-    h1, h2, h3, h4, .font-heading {
-      font-family: var(--font-heading);
-      color: var(--foreground);
-      letter-spacing: var(--tracking-display);
-      margin-top: 0;
-    }
-
-    h1 {
-      font-size: clamp(2.15rem, 4.6vw, 3.35rem);
-      font-weight: 400;
-      line-height: 1.14;
-      margin-bottom: 1.25rem;
-    }
-
-    h2 {
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
-      font-weight: 400;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-    }
-
-    h3 {
-      font-size: clamp(1.18rem, 1.8vw, 1.4rem);
-      font-weight: 500;
-      line-height: 1.3;
-      margin-bottom: 0.6rem;
-    }
-
-    p {
-      margin: 0 0 1.05rem;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    .measure {
-      max-width: var(--measure);
-    }
-
-    .measure-center {
-      max-width: var(--measure);
-      margin-inline: auto;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--blue-700);
-      margin-bottom: 0.75rem;
-    }
-
-    .muted {
-      color: var(--muted-foreground);
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-size: 0.88em;
-    }
-
-    .tnum {
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Layout containers */
-    .container {
-      width: 100%;
-      max-width: 74rem;
-      margin-inline: auto;
-      padding-inline: clamp(1.125rem, 3.5vw, 2.5rem);
-    }
-
-    .section {
-      padding-block: clamp(3.25rem, 6.5vw, 5.25rem);
-      scroll-margin-top: 5.25rem;
-    }
-
-    .section-tight {
-      padding-block: clamp(2.25rem, 4.5vw, 3.75rem);
-      scroll-margin-top: 5.25rem;
-    }
-
-    .split-2 > *,
-    .split-2-even > *,
-    .split-loop > *,
-    .cta-grid > *,
-    .footer-grid > *,
-    .plain-grid > *,
-    .compare-grid > * {
-      min-width: 0;
-    }
-
-    /* Editorial rectangular color bands (signature Fichtelgebirge rhythm) */
-    .band-cream {
-      background-color: var(--cream-50);
-    }
-
-    .band-boxed {
-      padding: clamp(2rem, 4.5vw, 3.5rem);
-    }
-
-    .band-blue {
-      background-color: var(--blue-50);
-    }
-
-    .band-yellow {
-      background-color: var(--yellow-50);
-    }
-
-    .band-green {
-      background-color: var(--green-50);
-    }
-
-    /* Buttons (signature full-pill buttons with trailing arrow) */
-    .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      min-height: 2.85rem;
-      padding: 0.65rem 1.4rem;
-      border-radius: 9999px;
-      font-family: var(--font-sans);
-      font-size: 0.9375rem;
-      font-weight: 700;
-      line-height: 1.1;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out), transform 0.18s var(--ease-out);
-      white-space: nowrap;
-    }
-
-    .pill-btn .arrow {
-      display: inline-block;
-      transition: transform 0.2s var(--ease-out);
-    }
-
-    .pill-btn:hover .arrow {
-      transform: translateX(3px);
-    }
-
-    .pill-btn-primary {
-      background-color: var(--blue-700);
-      color: #FFFFFF;
-    }
-
-    .pill-btn-primary:hover {
-      background-color: var(--blue-800);
-      color: #FFFFFF;
-    }
-
-    .pill-btn-outline {
-      background-color: transparent;
-      color: var(--foreground);
-      box-shadow: inset 0 0 0 1.5px var(--foreground);
-    }
-
-    .pill-btn-outline:hover {
-      background-color: var(--foreground);
-      color: #FFFFFF;
-    }
-
-    .pill-btn-sm {
-      min-height: 2.4rem;
-      padding: 0.45rem 1.05rem;
-      font-size: 0.875rem;
-    }
-
-    /* Badges & metadata pills */
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.35rem 0.9rem;
-      border-radius: 9999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    .badge-award {
-      background-color: var(--yellow-100);
-      color: var(--yellow-700);
-      border: 1px solid var(--yellow-200);
-    }
-
-    .badge-white {
-      background-color: #FFFFFF;
-      color: var(--foreground);
-      border: 1px solid var(--border);
-    }
-
-    .badge-green {
-      background-color: var(--green-100);
-      color: var(--green-800);
-    }
-
-    .badge-blue {
-      background-color: var(--blue-100);
-      color: var(--blue-800);
-    }
-
-    .badge-orange {
-      background-color: var(--orange-100);
-      color: var(--orange-700);
-    }
-
-    .badge-muted {
-      background-color: var(--muted);
-      color: var(--muted-foreground);
-      border: 1px solid var(--border);
-    }
-
-    /* =========================================================================
-       Sticky Header (no logo mark, clean typographic anchor + nav + pills)
-       ========================================================================= */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-      min-height: 4.5rem;
-    }
-
-    .site-title {
-      font-family: var(--font-heading);
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--foreground);
-      text-decoration: none;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-    }
-
-    .site-title span {
-      font-family: var(--font-sans);
-      font-weight: 400;
-      font-size: 0.875rem;
-      color: var(--muted-foreground);
-      margin-left: 0.45rem;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.35rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-links a {
-      color: var(--foreground);
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-decoration: none;
-      padding-block: 0.5rem;
-      border-bottom: 2px solid transparent;
-      transition: color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
-      white-space: nowrap;
-    }
-
-    .nav-links a:hover {
-      color: var(--blue-700);
-      border-bottom-color: var(--blue-700);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .mobile-jump {
-      display: none;
-      border-top: 1px solid var(--input);
-      padding: 0.5rem 0;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .mobile-jump-list {
-      display: flex;
-      gap: 0.45rem;
-      padding-inline: 1.125rem;
-      width: max-content;
-    }
-
-    .mobile-jump a {
-      display: inline-block;
-      padding: 0.3rem 0.75rem;
-      border-radius: 9999px;
-      background: var(--muted);
-      color: var(--foreground);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    /* =========================================================================
-       Hero Section (Plain-language entry + Atmospheric Biological Neurons)
-       ========================================================================= */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding-top: clamp(2.75rem, 6vw, 4.75rem);
-      padding-bottom: clamp(2.75rem, 5.5vw, 4.5rem);
-      border-bottom: 1px solid var(--cream-200);
-      isolation: isolate;
-    }
-
-    .hero-neuron-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .hero-neuron-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      opacity: 0;
-      transition: opacity 900ms var(--ease-out);
-    }
-
-    /* Depth of field: far cells are soft and out of focus, near cells crisp */
-    .hero-neuron-far { filter: blur(2.4px); }
-    .hero-neuron-mid { filter: blur(0.9px); }
-
-    .hero-neurons-ready .hero-neuron-canvas { opacity: 1; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-neuron-canvas { transition: none; }
-    }
-
-    .hero-neuron-veil {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 56% 52% at 50% 24%, rgba(251, 246, 236, 0.90) 0%, rgba(251, 246, 236, 0.68) 48%, rgba(251, 246, 236, 0.12) 100%);
-      pointer-events: none;
-    }
-
-    @media (max-width: 899px) {
-      /* Phones and tablets: the copy spans nearly the full width, so mute arbors behind the text column */
-      .hero-neuron-veil {
-        background:
-          linear-gradient(90deg, rgba(251, 246, 236, 0) 0%, rgba(251, 246, 236, 0.82) 15%, rgba(251, 246, 236, 0.9) 50%, rgba(251, 246, 236, 0.82) 85%, rgba(251, 246, 236, 0) 100%);
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('sh-theme');
+        var mode = (stored === 'light' || stored === 'dark' || stored === 'system') ? stored : 'dark';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+        var root = document.documentElement;
+        root.classList.toggle('dark', isDark);
+        root.classList.toggle('light', !isDark);
+        root.style.colorScheme = isDark ? 'dark' : 'light';
+        root.setAttribute('data-theme-mode', mode);
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+        document.documentElement.style.colorScheme = 'dark';
       }
-    }
-
-    @media (max-width: 699px) {
-      .hero-neurons-ready .hero-neuron-near { opacity: 0.7; }
-    }
-
-    .hero-ill-tag {
-      position: absolute;
-      top: 0.95rem;
-      right: clamp(1rem, 3vw, 2rem);
-      z-index: 2;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--muted-foreground);
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--cream-200);
-      border-radius: 9999px;
-      padding: 0.22rem 0.7rem;
-    }
-
-    .hero > .container {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-copy {
-      text-align: center;
-      max-width: 52rem;
-      margin-inline: auto;
-    }
-
-    .hero-copy h1 {
-      margin-top: 1.1rem;
-      margin-inline: auto;
-      max-width: 21ch;
-    }
-
-    .hero-lead {
-      font-family: var(--font-heading);
-      font-weight: 300;
-      font-size: clamp(1.06rem, 1.75vw, 1.28rem);
-      line-height: 1.58;
-      color: var(--muted-foreground);
-      max-width: 52ch;
-      margin: 0 auto 1.65rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.85rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .hero-meta {
-      font-size: 0.875rem;
-      color: var(--muted-foreground);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.4rem 1.1rem;
-    }
-
-    .hero-meta span::before {
-      content: "·";
-      margin-right: 1.1rem;
-      color: var(--border);
-    }
-
-    .hero-meta span:first-child::before {
-      display: none;
-    }
-
-    .hero-visual-card {
-      margin-top: clamp(2rem, 4vw, 3rem);
-      background: #FFFFFF;
-      border: 1px solid var(--cream-200);
-      border-radius: var(--radius-photo);
-      padding: clamp(1.25rem, 2.8vw, 2rem);
-      box-shadow: var(--shadow-card);
-    }
-
-    .hero-schematic-caption {
-      margin-top: 0.95rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--input);
-      font-size: 0.875rem;
-      color: var(--muted-foreground);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.5rem 1.25rem;
-    }
-
-    /* Hero 4-step explainer: illustrated scene + the same six-cell strip in steps 1-3 */
-    .hs-defs {
-      position: absolute;
-      width: 0;
-      height: 0;
-      overflow: hidden;
-    }
-
-    .hs-steps {
-      --hs-gap: clamp(1.1rem, 2.4vw, 2rem);
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--hs-gap);
-    }
-
-    .hs-step {
-      container-type: inline-size;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-      min-width: 0;
-    }
-
-    .hs-art {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 18px;
-      border: 1px solid rgba(34, 41, 63, 0.16);
-      box-shadow: 0 1px 2px rgba(34, 41, 63, 0.05), 0 8px 22px rgba(34, 41, 63, 0.07);
-    }
-    .hs-mouse { mix-blend-mode: multiply; }
-    .hs-strip { fill: rgba(255, 253, 247, 0.92); stroke: rgba(34, 41, 63, 0.14); stroke-width: 1; }
-
-    .hs-use { color: #7185A5; }
-    .hs-cell-on { color: #2B3A57; }
-    .hs-cell path { fill: none; stroke: currentColor; stroke-width: 1.05; stroke-linecap: round; }
-    .hs-cell .hs-soma { fill: currentColor; stroke: none; }
-
-    .hs-glow { transform-box: fill-box; transform-origin: center; }
-    .hs-glow-gold { fill: url(#hs-g-gold); }
-    .hs-glow-mint { fill: url(#hs-g-mint); }
-    .hs-glow-sky { fill: url(#hs-g-sky); }
-
-    .hs-link { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 3.5 3.5; }
-    .hs-link-awake { stroke: #B84D2B; }
-    .hs-link-replay { stroke: #557F22; }
-
-    /* Shift test (step 4) */
-    .hs-trace, .hs-trace-ghost { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .hs-trace { stroke: #4E6488; stroke-width: 1.7; }
-    .hs-trace-ghost { stroke: #D5DCE7; stroke-width: 1.6; }
-    .hs-shift { fill: none; stroke: #B84D2B; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-    .hs-axis { stroke: rgba(34, 41, 63, 0.35); stroke-width: 1.2; }
-    .hs-bar { fill: #C7D3E4; }
-    .hs-real { stroke: #D9961E; stroke-width: 2.4; stroke-linecap: round; }
-    .hs-real-dot { fill: #F5B83A; stroke: #22293F; stroke-width: 1.3; }
-
-    /* Ensemble pulses: the awake team fires in order; in step 3 the same order replays a beat later */
-    @keyframes hsFire {
-      0%, 100% { opacity: 0.55; transform: scale(0.92); }
-      12% { opacity: 1; transform: scale(1.18); }
-      40% { opacity: 0.7; transform: scale(1); }
-    }
-
-    @keyframes hsSolo {
-      0%, 100% { opacity: 0.25; }
-      50% { opacity: 0.85; }
-    }
-
-    .hs-seq-awake, .hs-seq-replay { animation: hsFire 4.8s ease-out infinite; }
-    .hs-seq-awake.hs-seq-2 { animation-delay: 0.22s; }
-    .hs-seq-awake.hs-seq-3 { animation-delay: 0.44s; }
-    .hs-seq-replay.hs-seq-1 { animation-delay: 1.6s; }
-    .hs-seq-replay.hs-seq-2 { animation-delay: 1.72s; }
-    .hs-seq-replay.hs-seq-3 { animation-delay: 1.84s; }
-    .hs-solo { animation: hsSolo 3.9s ease-in-out infinite; }
-    .hs-solo-2 { animation-duration: 5.3s; animation-delay: 1.1s; }
-    .hs-real-glow { animation: hsSolo 2.8s ease-in-out infinite; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hs-seq-awake, .hs-seq-replay, .hs-solo, .hs-real-glow { animation: none; opacity: 0.9; }
-    }
-
-    /* Flow arrows between steps (desktop row) */
-    .hs-step:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      top: 36%;
-      top: calc(40.9cqw - 7px);
-      right: calc(var(--hs-gap) / -2 - 7px);
-      width: 14px;
-      height: 14px;
-      background: no-repeat center / 14px 14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1 7h11M8 3l4 4-4 4' fill='none' stroke='%2322293F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    }
-
-    .hs-step-after::after {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1 7h2.2M5.4 7h2.2M8 3l4 4-4 4' fill='none' stroke='%2322293F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    }
-
-    .hs-text {
-      display: flex;
-      flex-direction: column;
-      gap: 0.28rem;
-      padding-inline: 0.2rem;
-    }
-
-    .hs-kicker {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    .hs-step-before .hs-kicker { color: #1F6198; }
-    .hs-step-awake .hs-kicker { color: #5A4304; }
-    .hs-step-after .hs-kicker { color: #44681B; }
-    .hs-step-check .hs-kicker { color: #22293F; }
-
-    .hs-title {
-      font-family: var(--font-heading);
-      font-size: clamp(1.02rem, 1.4vw, 1.14rem);
-      font-weight: 500;
-      line-height: 1.25;
-      color: var(--foreground);
-    }
-
-    .hs-note {
-      font-size: 0.85rem;
-      line-height: 1.4;
-      color: var(--muted-foreground);
-    }
-
-    .hs-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-block: 0.1rem 0.15rem;
-    }
-
-    .hs-chip {
-      font-size: 0.74rem;
-      font-weight: 700;
-      border-radius: 9999px;
-      padding: 0.16rem 0.6rem;
-    }
-
-    .hs-chip-blue { background: var(--blue-100); color: var(--blue-800); }
-    .hs-chip-green { background: var(--green-100); color: var(--green-800); }
-
-    /* Bottom row: bracket under steps 1-3, verdict under step 4 */
-    .hs-bottom {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      column-gap: var(--hs-gap, 2rem);
-      --hs-gap: clamp(1.1rem, 2.4vw, 2rem);
-      margin-top: 1.1rem;
-    }
-
-    .hs-compare {
-      grid-column: 1 / 4;
-      position: relative;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 1.15rem;
-    }
-
-    .hs-compare::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: calc((100% - 2 * var(--hs-gap)) / 6);
-      right: calc((100% - 2 * var(--hs-gap)) / 6);
-      height: calc(1.15rem + 1rem);
-      border: 1.5px dashed #7185A5;
-      border-top: none;
-      border-radius: 0 0 14px 14px;
-    }
-
-    .hs-verdict {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 1.15rem;
-      position: relative;
-    }
-
-    .hs-verdict::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 50%;
-      height: 1.15rem;
-      border-left: 1.5px dashed #7185A5;
-    }
-
-    .hs-pill {
-      position: relative;
-      z-index: 1;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      background: #FFFFFF;
-      border: 1.4px solid var(--border);
-      border-radius: 9999px;
-      padding: 0.42rem 1rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--foreground);
-      text-align: center;
-    }
-
-    .hs-pill-verdict {
-      background: none;
-      border: none;
-      padding: 0;
-      gap: 0.35rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .hs-v {
-      border-radius: 9999px;
-      border: 1.4px solid;
-      padding: 0.36rem 0.78rem;
-      white-space: nowrap;
-    }
-
-    .hs-v-yes { background: var(--green-50); border-color: var(--green-100); color: var(--green-800); }
-    .hs-v-no { background: var(--orange-50); border-color: var(--orange-100); color: var(--orange-700); }
-    .hs-v-unsure { background: var(--blue-50); border-color: var(--blue-200); color: var(--blue-800); }
-
-    /* Slashes stay in the text for screen readers and copy, hidden visually by the chips */
-    .hs-v-sep {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-
-    @media (max-width: 899px) {
-      .hs-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; }
-      .hs-step::after { display: none; }
-      .hs-bottom { grid-template-columns: 1fr; row-gap: 0.6rem; margin-top: 1.25rem; }
-      .hs-compare, .hs-verdict { grid-column: auto; padding-top: 0; }
-      .hs-compare::before, .hs-verdict::before { display: none; }
-    }
-
-    @media (max-width: 479px) {
-      .hs-steps { --hs-gap: 0.75rem; row-gap: 1.25rem; }
-      .hs-step { gap: 0.6rem; }
-      .hs-text { padding-inline: 0.05rem; }
-      .hs-kicker { font-size: 0.66rem; letter-spacing: 0.07em; }
-      .hs-title { font-size: 0.98rem; }
-      .hs-note { font-size: 0.8rem; }
-      .hs-chip { font-size: 0.68rem; padding: 0.14rem 0.5rem; }
-      .hs-art { border-radius: 14px; }
-    }
-
-    /* =========================================================================
-       Plain-Language Illustrated Explainer Cards (Top Section for Everyone)
-       ========================================================================= */
-    .plain-header {
-      text-align: center;
-      max-width: 44rem;
-      margin: 0 auto clamp(2rem, 4vw, 3rem);
-    }
-
-    .plain-header p {
-      color: var(--muted-foreground);
-      font-size: 1.02rem;
-    }
-
-    .plain-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(1.25rem, 2.5vw, 1.85rem);
-    }
-
-    .plain-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-photo);
-      padding: clamp(1.25rem, 2.4vw, 1.75rem);
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .plain-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .plain-step-tag {
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.7rem;
-      border-radius: 9999px;
-    }
-
-    .plain-step-1 { background: var(--blue-100); color: var(--blue-800); }
-    .plain-step-2 { background: var(--orange-100); color: var(--orange-700); }
-    .plain-step-3 { background: var(--green-100); color: var(--green-800); }
-
-    .plain-art {
-      border-radius: 1.2rem;
-      padding: 0.85rem;
-      border: 1px solid var(--input);
-      background: var(--ill-paper);
-    }
-
-    .plain-art-blue { background: var(--blue-50); border-color: var(--blue-200); }
-    .plain-art-yellow { background: var(--yellow-50); border-color: var(--yellow-200); }
-    .plain-art-green { background: var(--green-50); border-color: var(--green-300); }
-
-    .plain-card h3 {
-      font-size: 1.24rem;
-      font-weight: 500;
-      margin-bottom: 0.2rem;
-    }
-
-    .plain-points {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.55rem;
-      font-size: 0.94rem;
-      line-height: 1.55;
-      color: var(--foreground);
-    }
-
-    .plain-points li {
-      position: relative;
-      padding-left: 1.1rem;
-    }
-
-    .plain-points li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.62em;
-      width: 0.42rem;
-      height: 0.42rem;
-      border-radius: 9999px;
-      background: var(--blue-700);
-    }
-
-    .plain-takeaway {
-      margin-top: auto;
-      padding-top: 0.8rem;
-      border-top: 1px solid var(--input);
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--muted-foreground);
-    }
-
-    /* Subtle purposeful SVG animations (disabled on prefers-reduced-motion) */
-    @keyframes cellPulse {
-      0%, 100% { opacity: 0.38; transform: scale(0.92); }
-      45%, 60% { opacity: 1; transform: scale(1.1); }
-    }
-
-    @keyframes glowFloat {
-      0%, 100% { opacity: 0.55; }
-      50% { opacity: 0.95; }
-    }
-
-    @keyframes shiftSlideA {
-      0%, 20%, 100% { transform: translateX(0); }
-      50%, 75% { transform: translateX(18px); }
-    }
-
-    @keyframes shiftSlideB {
-      0%, 20%, 100% { transform: translateX(0); }
-      50%, 75% { transform: translateX(-16px); }
-    }
-
-    .anim-replay {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: cellPulse 3.6s ease-in-out infinite;
-    }
-
-    .anim-replay-delay {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: cellPulse 3.6s ease-in-out 0.6s infinite;
-    }
-
-    .anim-glow {
-      animation: glowFloat 3.4s ease-in-out infinite;
-    }
-
-    .anim-shift-a {
-      animation: shiftSlideA 4.6s ease-in-out infinite;
-    }
-
-    .anim-shift-b {
-      animation: shiftSlideB 4.6s ease-in-out infinite;
-    }
-
-    /* =========================================================================
-       Real & Illustrative Cortical Neurons Showcase (#neurons)
-       ========================================================================= */
-    .neurons-band {
-      background: var(--cream-50);
-      border-top: 1px solid var(--cream-200);
-      border-bottom: 1px solid var(--cream-200);
-    }
-
-    .neurons-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem 2rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .neurons-header-copy {
-      max-width: 44rem;
-    }
-
-    .neurons-header-copy p {
-      color: var(--muted-foreground);
-      font-size: 0.99rem;
-    }
-
-    .neurons-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.38fr);
-      gap: clamp(1.25rem, 2.5vw, 1.85rem);
-      align-items: stretch;
-    }
-
-    .neurons-layout > * {
-      min-width: 0;
-    }
-
-    .neuron-card {
-      background: #FFFFFF;
-      border: 1px solid var(--cream-200);
-      border-radius: var(--radius-photo);
-      padding: clamp(1.1rem, 2.2vw, 1.55rem);
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
-
-    .neuron-card-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 0.75rem;
-    }
-
-    .neuron-card-head h3 {
-      margin: 0;
-      font-size: 1.18rem;
-      font-weight: 500;
-    }
-
-    .neuron-stage-dark {
-      position: relative;
-      border-radius: 1.25rem;
-      overflow: hidden;
-      background: radial-gradient(circle at 48% 46%, #13223A 0%, #0A1120 72%, #070C17 100%);
-      border: 1px solid #1C2B46;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-
-    .closeup-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-    }
-
-    .closeup-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 62% 45%;
-      display: block;
-      filter: saturate(1.1) contrast(1.04);
-    }
-
-    .closeup-pulse-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      display: block;
-    }
-
-    .stage-overlay-pill {
-      position: absolute;
-      top: 0.75rem;
-      left: 0.75rem;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.24rem 0.7rem;
-      border-radius: 9999px;
-      background: rgba(10, 17, 32, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(168, 196, 232, 0.28);
-      color: #E8F1FC;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .stage-overlay-pill .live-dot {
-      width: 0.45rem;
-      height: 0.45rem;
-      border-radius: 9999px;
-      background: #6EE7B7;
-      box-shadow: 0 0 8px rgba(110, 231, 183, 0.85);
-    }
-
-    .stage-overlay-right {
-      left: auto;
-      right: 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: #C7D8EE;
-    }
-
-    .fov-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9.4;
-      min-height: 250px;
-    }
-
-    .fov-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .fov-legend-bar {
-      position: absolute;
-      left: 0.75rem;
-      right: 0.75rem;
-      bottom: 0.65rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem 0.85rem;
-      padding: 0.35rem 0.7rem;
-      border-radius: 0.7rem;
-      background: rgba(7, 12, 23, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(168, 196, 232, 0.18);
-      color: #D2E0F2;
-      font-size: 0.73rem;
-      font-weight: 600;
-    }
-
-    .fov-legend-items {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem 0.9rem;
-    }
-
-    .fov-swatch {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .fov-dot {
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 9999px;
-      display: inline-block;
-    }
-
-    .neuron-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem 0.85rem;
-    }
-
-    .neuron-pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.38rem;
-    }
-
-    .n-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      min-height: 2.15rem;
-      padding: 0.3rem 0.82rem;
-      border-radius: 9999px;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: var(--foreground);
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
-    }
-
-    .n-pill:hover {
-      border-color: var(--blue-700);
-      color: var(--blue-700);
-    }
-
-    .n-pill[aria-pressed="true"] {
-      background: var(--blue-700);
-      border-color: var(--blue-700);
-      color: #FFFFFF;
-    }
-
-    .n-pill-dark[aria-pressed="true"] {
-      background: var(--foreground);
-      border-color: var(--foreground);
-      color: #FFFFFF;
-    }
-
-    .neuron-scrubber-row {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.55rem 0.85rem;
-      border-radius: 0.9rem;
-      background: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .neuron-scrubber-row input[type="range"] {
-      width: 100%;
-      accent-color: var(--blue-700);
-      cursor: pointer;
-      margin: 0;
-    }
-
-    .neuron-time-readout {
-      font-family: var(--font-mono);
-      font-size: 0.77rem;
-      font-weight: 700;
-      color: var(--foreground);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .traces-box {
-      border-radius: 0.95rem;
-      background: #0D1628;
-      border: 1px solid #1C2B46;
-      padding: 0.65rem 0.8rem 0.55rem;
-    }
-
-    .traces-box-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-      margin-bottom: 0.35rem;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #C7D8EE;
-    }
-
-    .traces-canvas {
-      width: 100%;
-      height: 112px;
-      display: block;
-    }
-
-    .neuron-caption {
-      font-size: 0.85rem;
-      line-height: 1.54;
-      color: var(--muted-foreground);
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--input);
-      margin-top: auto;
-    }
-
-    .neuron-caption strong {
-      color: var(--foreground);
-    }
-
-    .closeup-facts {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.5rem;
-      font-size: 0.89rem;
-      line-height: 1.5;
-      color: var(--foreground);
-    }
-
-    .closeup-facts li {
-      position: relative;
-      padding-left: 1.05rem;
-    }
-
-    .closeup-facts li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.58em;
-      width: 0.4rem;
-      height: 0.4rem;
-      border-radius: 9999px;
-      background: var(--ill-fir);
-    }
-
-    /* =========================================================================
-       Three-Pillar Visual Outcome Strip + Expert Research Divider
-       ========================================================================= */
-    .statement-lead {
-      text-align: center;
-      max-width: 40ch;
-      margin: 0 auto clamp(2rem, 4.5vw, 3.25rem);
-      font-family: var(--font-heading);
-      font-size: clamp(1.45rem, 2.7vw, 2.05rem);
-      font-weight: 400;
-      line-height: 1.32;
-      color: var(--foreground);
-    }
-
-    .pillar-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(1.25rem, 2.5vw, 1.85rem);
-    }
-
-    .pillar-card {
-      background: var(--cream-50);
-      border: 1px solid var(--cream-200);
-      border-radius: var(--radius-card);
-      padding: 1.4rem 1.35rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .pillar-stat {
-      font-family: var(--font-heading);
-      font-size: 1.65rem;
-      font-weight: 500;
-      color: var(--foreground);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.15;
-    }
-
-    .pillar-card h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .pillar-card p {
-      font-size: 0.91rem;
-      color: var(--muted-foreground);
-      margin: 0;
-    }
-
-    .mini-viz-box {
-      background: #FFFFFF;
-      border: 1px solid var(--cream-200);
-      border-radius: 0.9rem;
-      padding: 0.75rem 0.85rem;
-      margin-top: 0.25rem;
-    }
-
-    .bar-row {
-      display: grid;
-      grid-template-columns: 5.5rem 1fr 2.6rem;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted-foreground);
-    }
-
-    .bar-row + .bar-row {
-      margin-top: 0.45rem;
-    }
-
-    .bar-track {
-      height: 0.6rem;
-      border-radius: 9999px;
-      background: var(--input);
-      overflow: hidden;
-    }
-
-    .bar-fill-orange { height: 100%; background: var(--orange-600); border-radius: 9999px; }
-    .bar-fill-green { height: 100%; background: var(--green-600); border-radius: 9999px; }
-
-    .dot-row {
-      display: flex;
-      align-items: center;
-      gap: 0.38rem;
-      flex-wrap: wrap;
-    }
-
-    .session-dot {
-      width: 1.25rem;
-      height: 1.25rem;
-      border-radius: 9999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 800;
-    }
-
-    .session-dot-yes { background: var(--green-100); color: var(--green-800); border: 1px solid var(--green-300); }
-    .session-dot-no { background: var(--muted); color: var(--muted-foreground); border: 1px solid var(--border); }
-
-    .research-divider {
-      margin-top: clamp(2.5rem, 5vw, 3.75rem);
-      padding: 1.15rem 1.5rem;
-      border-top: 1.5px solid var(--foreground);
-      border-bottom: 1px solid var(--border);
-      background: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.5rem;
-    }
-
-    .research-divider-title {
-      font-family: var(--font-heading);
-      font-size: 1.12rem;
-      font-weight: 500;
-      color: var(--foreground);
-    }
-
-    .research-divider-sub {
-      font-size: 0.89rem;
-      color: var(--muted-foreground);
-    }
-
-    /* =========================================================================
-       Editorial Quote, Visual Comparison & Figure Cards
-       ========================================================================= */
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem;
-      margin: 1.25rem 0;
-    }
-
-    .compare-card {
-      background: #FFFFFF;
-      border: 1px solid var(--blue-200);
-      border-radius: 1rem;
-      padding: 1rem 1.1rem;
-    }
-
-    .compare-card-warn {
-      background: var(--orange-50);
-      border-color: var(--orange-100);
-    }
-
-    .compare-card h4 {
-      font-size: 0.96rem;
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-    }
-
-    .compare-card ul {
-      margin: 0.45rem 0 0;
-      padding-left: 1.1rem;
-      font-size: 0.86rem;
-      line-height: 1.5;
-      color: var(--muted-foreground);
-    }
-
-    .compare-card li + li {
-      margin-top: 0.25rem;
-    }
-
-    .quote-block {
-      margin: 1.4rem 0;
-      padding: 1.15rem 1.4rem;
-      background-color: #FFFFFF;
-      border-left: 3px solid var(--blue-700);
-      font-family: var(--font-heading);
-      font-size: 0.99rem;
-      line-height: 1.58;
-      color: var(--foreground);
-    }
-
-    .quote-block cite {
-      display: block;
-      margin-top: 0.5rem;
-      font-family: var(--font-sans);
-      font-style: normal;
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--muted-foreground);
-    }
-
-    .figure-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-photo);
-      padding: clamp(1rem, 2.5vw, 1.75rem);
-      box-shadow: var(--shadow-card);
-      margin: 0;
-    }
-
-    .figure-card-soft {
-      border-radius: var(--radius-card);
-    }
-
-    .figure-trigger {
-      display: block;
-      width: 100%;
-      padding: 0;
-      border: none;
-      background: transparent;
-      cursor: zoom-in;
-      border-radius: calc(var(--radius-card) - 4px);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .figure-trigger img {
-      width: 100%;
-      height: auto;
-      border-radius: 0.75rem;
-      transition: transform 0.28s var(--ease-out);
-    }
-
-    .figure-trigger:hover img {
-      transform: scale(1.008);
-    }
-
-    .figure-zoom-hint {
-      position: absolute;
-      right: 0.75rem;
-      bottom: 0.75rem;
-      padding: 0.25rem 0.7rem;
-      border-radius: 9999px;
-      background: rgba(34, 41, 63, 0.84);
-      color: #FFFFFF;
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 700;
-      opacity: 0;
-      transition: opacity 0.2s var(--ease-out);
-      pointer-events: none;
-    }
-
-    .figure-trigger:hover .figure-zoom-hint,
-    .figure-trigger:focus-visible .figure-zoom-hint {
-      opacity: 1;
-    }
-
-    figcaption {
-      margin-top: 1rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--input);
-      font-size: 0.88rem;
-      line-height: 1.55;
-      color: var(--muted-foreground);
-    }
-
-    figcaption strong {
-      color: var(--foreground);
-      font-weight: 700;
-    }
-
-    /* =========================================================================
-       Two-column editorial layouts, N1 shift card & Method cards
-       ========================================================================= */
-    .split-2 {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: clamp(1.75rem, 4vw, 3.25rem);
-      align-items: start;
-    }
-
-    .split-2-even {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(1.25rem, 2.8vw, 2rem);
-    }
-
-    .split-loop {
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      gap: clamp(1.75rem, 4vw, 3.25rem);
-      align-items: start;
-    }
-
-    .diagram-card {
-      background: var(--cream-50);
-      border: 1px solid var(--cream-200);
-      border-radius: var(--radius-card);
-      padding: 1.25rem 1.35rem;
-    }
-
-    .diagram-card-white {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 1.2rem 1.35rem;
-    }
-
-    .method-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 1.4rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
-    .method-card-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .method-visual-row {
-      display: grid;
-      grid-template-columns: 4.5rem 1fr;
-      gap: 0.9rem;
-      align-items: center;
-    }
-
-    .method-glyph {
-      width: 4.5rem;
-      height: 4.5rem;
-      border-radius: 0.95rem;
-      background: var(--muted);
-      border: 1px solid var(--input);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.4rem;
-    }
-
-    .method-id {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--blue-700);
-      background: var(--blue-50);
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-    }
-
-    .method-formula {
-      background: var(--muted);
-      border-radius: 0.65rem;
-      padding: 0.55rem 0.85rem;
-      font-family: var(--font-mono);
-      font-size: 0.81rem;
-      color: var(--foreground);
-      overflow-x: auto;
-    }
-
-    .method-meta {
-      margin-top: auto;
-      padding-top: 0.7rem;
-      border-top: 1px solid var(--input);
-      font-size: 0.85rem;
-      color: var(--muted-foreground);
-    }
-
-    /* Pipeline horizontal strip */
-    .pipeline-steps {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.85rem;
-      margin: 2rem 0 2.25rem;
-    }
-
-    .pipe-step {
-      background: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 1rem;
-      padding: 1rem 0.95rem;
-      position: relative;
-    }
-
-    .pipe-step-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.55rem;
-    }
-
-    .pipe-step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.75rem;
-      height: 1.75rem;
-      border-radius: 9999px;
-      background: var(--blue-700);
-      color: #FFFFFF;
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-
-    .pipe-step-arrow {
-      color: var(--muted-foreground);
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .pipe-step h4 {
-      font-size: 0.96rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-    }
-
-    .pipe-step p {
-      font-size: 0.83rem;
-      line-height: 1.48;
-      color: var(--muted-foreground);
-    }
-
-    /* Pre-commitment timeline & Referee matrix */
-    .timeline-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.65rem;
-      margin: 1.1rem 0 1.25rem;
-    }
-
-    .time-node {
-      background: #FFFFFF;
-      border: 1px solid var(--yellow-200);
-      border-radius: 0.9rem;
-      padding: 0.75rem 0.85rem;
-    }
-
-    .time-stamp {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--yellow-700);
-      margin-bottom: 0.2rem;
-    }
-
-    .time-node strong {
-      display: block;
-      font-size: 0.87rem;
-      color: var(--foreground);
-      line-height: 1.3;
-    }
-
-    .time-node span {
-      display: block;
-      font-size: 0.79rem;
-      color: var(--muted-foreground);
-      margin-top: 0.15rem;
-    }
-
-    .referee-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.65rem;
-      margin: 1rem 0 1.25rem;
-    }
-
-    .ref-tile {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 0.9rem;
-      padding: 0.7rem 0.75rem;
-      text-align: center;
-    }
-
-    .ref-tile-pass { border-color: var(--green-300); background: var(--green-50); }
-    .ref-tile-fail { border-color: var(--orange-100); background: var(--orange-50); }
-
-    .ref-tile-code {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--foreground);
-    }
-
-    .ref-tile-status {
-      font-size: 0.78rem;
-      font-weight: 800;
-      margin-top: 0.2rem;
-    }
-
-    .ref-tile-pass .ref-tile-status { color: var(--green-800); }
-    .ref-tile-fail .ref-tile-status { color: var(--orange-700); }
-
-    .ref-tile-note {
-      font-size: 0.74rem;
-      color: var(--muted-foreground);
-      margin-top: 0.2rem;
-      line-height: 1.3;
-    }
-
-    /* Visual Split Bars for RIKEN */
-    .split-diagram {
-      background: #FFFFFF;
-      border: 1px solid var(--blue-200);
-      border-radius: 1rem;
-      padding: 1.15rem 1.25rem;
-      display: grid;
-      gap: 1rem;
-    }
-
-    .split-block-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.4rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .split-block-head strong {
-      font-size: 0.93rem;
-      color: var(--foreground);
-    }
-
-    .split-block-head span {
-      font-size: 0.8rem;
-      color: var(--muted-foreground);
-    }
-
-    .seg-bar {
-      display: flex;
-      width: 100%;
-      height: 2.15rem;
-      border-radius: 0.6rem;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      font-size: 0.75rem;
-      font-weight: 800;
-    }
-
-    .seg-pre {
-      background: var(--blue-100);
-      color: var(--blue-800);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-inline: 0.35rem;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-
-    .seg-task {
-      background: var(--yellow-100);
-      color: var(--yellow-700);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-inline: 0.35rem;
-      border-inline: 1px solid #FFFFFF;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-
-    .seg-task-short {
-      background: var(--orange-100);
-      color: var(--orange-700);
-    }
-
-    .seg-post {
-      background: var(--green-100);
-      color: var(--green-800);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-inline: 0.35rem;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-
-    .split-metric-line {
-      margin-top: 0.45rem;
-      font-size: 0.84rem;
-      color: var(--muted-foreground);
-      line-height: 1.5;
-    }
-
-    /* =========================================================================
-       Pill Tabs (signature rounded-full interactive controls)
-       ========================================================================= */
-    .tabs-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .tabs-bar-center {
-      justify-content: center;
-    }
-
-    .tab-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      min-height: 2.55rem;
-      padding: 0.45rem 1.15rem;
-      border-radius: 9999px;
-      border: 1px solid var(--border);
-      background-color: #FFFFFF;
-      color: var(--foreground);
-      font-family: var(--font-sans);
-      font-size: 0.89rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
-    }
-
-    .tab-pill:hover {
-      border-color: var(--blue-700);
-      color: var(--blue-700);
-    }
-
-    .tab-pill[aria-selected="true"] {
-      background-color: var(--blue-700);
-      border-color: var(--blue-700);
-      color: #FFFFFF;
-    }
-
-    .tab-panel[hidden] {
-      display: none;
-    }
-
-    /* =========================================================================
-       Research Tables (Fichtelgebirge crisp hairline rule style)
-       ========================================================================= */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin-top: 1.25rem;
-    }
-
-    .research-table {
-      width: 100%;
-      border-collapse: collapse;
-      border-top: 1.5px solid var(--foreground);
-      font-size: 0.91rem;
-      text-align: left;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .research-table th {
-      padding: 0.8rem 0.75rem;
-      font-weight: 800;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted-foreground);
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .research-table td {
-      padding: 0.85rem 0.75rem;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    .research-table tbody tr:last-child td {
-      border-bottom: 1.5px solid var(--foreground);
-    }
-
-    .research-table .num {
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .val-pos {
-      color: var(--green-700);
-      font-weight: 700;
-    }
-
-    .val-neg {
-      color: var(--muted-foreground);
-    }
-
-    .val-warn {
-      color: var(--orange-700);
-      font-weight: 700;
-    }
-
-    /* Verdict & callout panels */
-    .verdict-box {
-      background: #FFFFFF;
-      border: 1px solid var(--blue-200);
-      border-left: 4px solid var(--blue-700);
-      border-radius: 1rem;
-      padding: 1.35rem 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .verdict-box-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .caveat-note {
-      background: var(--yellow-50);
-      border: 1px solid var(--yellow-200);
-      border-radius: 1rem;
-      padding: 0.95rem 1.2rem;
-      font-size: 0.89rem;
-      color: var(--yellow-700);
-      margin-top: 1.25rem;
-    }
-
-    .caveat-note strong {
-      color: var(--foreground);
-    }
-
-    /* Checklist & Trust points */
-    .trust-list {
-      list-style: none;
-      margin: 1rem 0 0;
-      padding: 0;
-      display: grid;
-      gap: 0.85rem;
-    }
-
-    .trust-list li {
-      background: rgba(255, 255, 255, 0.84);
-      border: 1px solid var(--yellow-200);
-      border-radius: 1rem;
-      padding: 0.95rem 1.15rem;
-    }
-
-    .trust-list h4 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-    }
-
-    .trust-list p {
-      font-size: 0.9rem;
-      color: var(--muted-foreground);
-    }
-
-    /* Mini KPI row inside DANDI tab */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .kpi-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 1rem;
-      padding: 1rem 1.1rem;
-    }
-
-    .kpi-card-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--muted-foreground);
-      margin-bottom: 0.2rem;
-    }
-
-    .kpi-card-value {
-      font-family: var(--font-heading);
-      font-size: 1.55rem;
-      font-weight: 500;
-      color: var(--foreground);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .kpi-card-sub {
-      font-size: 0.8rem;
-      color: var(--muted-foreground);
-      margin-top: 0.25rem;
-    }
-
-    .kpi-dots {
-      display: flex;
-      gap: 0.26rem;
-      margin-top: 0.5rem;
-    }
-
-    .kpi-dot {
-      width: 0.55rem;
-      height: 0.55rem;
-      border-radius: 9999px;
-      background: var(--green-600);
-    }
-
-    .kpi-dot-miss {
-      background: var(--border);
-    }
-
-    /* Factual Limits Grid (Section 5 - closed, no roadmap) */
-    .limits-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.15rem;
-    }
-
-    .limit-card {
-      background: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 1.1rem;
-      padding: 1.2rem 1.35rem;
-      display: grid;
-      grid-template-columns: 2.35rem 1fr;
-      gap: 0.9rem;
-      align-items: start;
-    }
-
-    .limit-icon {
-      width: 2.35rem;
-      height: 2.35rem;
-      border-radius: 9999px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--foreground);
-      font-weight: 800;
-      font-size: 0.85rem;
-    }
-
-    .limit-card h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-    }
-
-    .limit-card p {
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--muted-foreground);
-    }
-
-    /* Bottom Soft-Green CTA Band (echoing Fichtelgebirge bottom showcase) */
-    .cta-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      gap: clamp(1.75rem, 4vw, 3.5rem);
-      align-items: center;
-    }
-
-    .app-frame {
-      background: #FFFFFF;
-      border: 1px solid var(--green-300);
-      border-radius: var(--radius-photo);
-      padding: 0.75rem;
-      box-shadow: var(--shadow-card);
-    }
-
-    .app-frame img {
-      width: 100%;
-      height: auto;
-      border-radius: calc(var(--radius-photo) - 0.55rem);
-    }
-
-    .code-snippet {
-      margin-top: 1.5rem;
-      background: var(--foreground);
-      color: #F0F2F4;
-      border-radius: 1rem;
-      padding: 1rem 1.2rem;
-      font-family: var(--font-mono);
-      font-size: 0.81rem;
-      line-height: 1.65;
-      overflow-x: auto;
-      white-space: pre;
-      max-width: 100%;
-    }
-
-    .code-snippet .c-dim {
-      color: #A8C4E8;
-    }
-
-    /* Footer */
-    .site-footer {
-      background-color: var(--cream-50);
-      border-top: 1px solid var(--cream-200);
-      padding-block: clamp(2.75rem, 5vw, 4rem);
-      font-size: 0.9rem;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
-      gap: 2rem;
-    }
-
-    .footer-col h3 {
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted-foreground);
-      margin-bottom: 0.85rem;
-    }
-
-    .footer-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.45rem;
-    }
-
-    .footer-links a {
-      color: var(--foreground);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .footer-links a:hover {
-      color: var(--blue-700);
-      text-decoration: underline;
-    }
-
-    .footer-bottom {
-      margin-top: 2.25rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--cream-200);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 0.84rem;
-      color: var(--muted-foreground);
-    }
-
-    /* Native Lightbox Dialog */
-    dialog.lightbox {
-      width: min(94vw, 76rem);
-      max-height: 92vh;
-      padding: 1.25rem;
-      border: 1px solid var(--border);
-      border-radius: 1.5rem;
-      background: #FFFFFF;
-      color: var(--foreground);
-      box-shadow: 0 24px 64px rgba(34, 41, 63, 0.3);
-      overflow: auto;
-    }
-
-    dialog.lightbox::backdrop {
-      background: rgba(34, 41, 63, 0.65);
-      backdrop-filter: blur(4px);
-    }
-
-    .lightbox-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .lightbox-title {
-      font-family: var(--font-heading);
-      font-weight: 500;
-      font-size: 1.05rem;
-    }
-
-    .lightbox-close {
-      min-height: 2.35rem;
-      padding: 0.35rem 1rem;
-      border-radius: 9999px;
-      border: 1.5px solid var(--foreground);
-      background: #FFFFFF;
-      color: var(--foreground);
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .lightbox-close:hover {
-      background: var(--foreground);
-      color: #FFFFFF;
-    }
-
-    .lightbox img {
-      width: 100%;
-      height: auto;
-      border-radius: 0.75rem;
-    }
-
-    .lightbox-caption {
-      margin-top: 0.9rem;
-      font-size: 0.9rem;
-      color: var(--muted-foreground);
-    }
-
-    /* =========================================================================
-       Responsive Breakpoints
-       ========================================================================= */
-    @media (max-width: 1024px) {
-      .plain-grid,
-      .neurons-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .mobile-jump {
-        display: block;
-      }
-
-      .pipeline-steps {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .split-2,
-      .split-loop,
-      .cta-grid,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .kpi-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 720px) {
-      .section,
-      .section-tight {
-        scroll-margin-top: 7.75rem;
-      }
-
-      .hero-meta {
-        flex-direction: column;
-        align-items: center;
-        gap: 0.25rem;
-      }
-
-      .hero-meta span::before {
-        display: none;
-      }
-
-      .pillar-grid,
-      .split-2-even,
-      .pipeline-steps,
-      .compare-grid,
-      .timeline-strip,
-      .limits-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .referee-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .header-actions .hide-mobile {
-        display: none;
-      }
-
-      .site-title span {
-        display: none;
-      }
-
-      .figure-card,
-      .hero-visual-card,
-      .plain-card,
-      .neuron-card,
-      .app-frame {
-        border-radius: 1.35rem;
-      }
-
-      .hero-ill-tag {
-        display: none;
-      }
-
-      .neuron-scrubber-row {
-        grid-template-columns: auto 1fr;
-      }
-
-      .neuron-time-readout {
-        grid-column: 1 / -1;
-      }
-
-      .app-frame img {
-        border-radius: 0.95rem;
-      }
-
-      .band-boxed {
-        padding: 1.5rem 1.15rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      *, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-      }
-    }
-  </style>
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/mintlify-tokens.css">
+  <link rel="stylesheet" href="assets/mintlify-chrome.css">
+  <link rel="stylesheet" href="assets/mintlify-sections.css">
+  <link rel="stylesheet" href="assets/mintlify-responsive.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Top navigation (no logo mark) -->
+  <!-- Sticky Navigation -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="site-title" href="#top">Shift Happens <span>ReacDetect</span></a>
-      <nav aria-label="Primary navigation">
+      <a class="site-title" href="#top">
+        <svg class="site-mark" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+          <path d="M2.25 11.75L5.75 7.25L9.5 11.25L13.5 5.25L15.75 7.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="5.75" cy="7.25" r="1.75" fill="currentColor" />
+          <circle cx="9.5" cy="11.25" r="1.5" fill="currentColor" opacity="0.65" />
+          <circle cx="13.5" cy="5.25" r="1.75" fill="currentColor" />
+        </svg>
+        <span>Shift Happens</span>
+        <span class="site-title-sub">ReacDetect</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="#plain-guide">Simple Guide</a></li>
           <li><a href="#neurons">Neurons</a></li>
@@ -2475,15 +60,23 @@
         </ul>
       </nav>
       <div class="header-actions">
-        <a class="pill-btn pill-btn-outline pill-btn-sm hide-mobile" href="https://batucani.github.io/shift-happens/app/" target="_blank" rel="noopener noreferrer">
-          Live App <span class="arrow" aria-hidden="true">→</span>
+        <a class="pill-btn pill-btn-outline pill-btn-sm" href="https://batucani.github.io/shift-happens/app/" target="_blank" rel="noopener noreferrer">
+          Live App
         </a>
         <a class="pill-btn pill-btn-primary pill-btn-sm" href="https://github.com/BatuCani/shift-happens" target="_blank" rel="noopener noreferrer">
-          GitHub <span class="arrow" aria-hidden="true">→</span>
+          GitHub <span class="arrow" aria-hidden="true">›</span>
         </a>
       </div>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-jump-nav" aria-label="Toggle navigation menu">
+        <svg class="icon-bars" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+          <path d="M2.75 4.75H15.25M2.75 9H15.25M2.75 13.25H15.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <svg class="icon-close" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+          <path d="M4.25 4.25L13.75 13.75M13.75 4.25L4.25 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
     </div>
-    <nav class="mobile-jump" aria-label="Section links">
+    <nav class="mobile-jump" id="mobile-jump-nav" aria-label="Section links">
       <div class="mobile-jump-list">
         <a href="#plain-guide">Simple Guide</a>
         <a href="#neurons">Neurons</a>
@@ -2492,48 +85,77 @@
         <a href="#referee">Referee</a>
         <a href="#results">Results</a>
         <a href="#limits">Limits</a>
-        <a href="https://batucani.github.io/shift-happens/app/" target="_blank" rel="noopener noreferrer">Live App ↗</a>
+      </div>
+      <div class="mobile-jump-actions">
+        <a class="pill-btn pill-btn-outline pill-btn-sm" href="https://batucani.github.io/shift-happens/app/" target="_blank" rel="noopener noreferrer">
+          Live App
+        </a>
+        <a class="pill-btn pill-btn-primary pill-btn-sm" href="https://github.com/BatuCani/shift-happens" target="_blank" rel="noopener noreferrer">
+          GitHub <span class="arrow" aria-hidden="true">›</span>
+        </a>
       </div>
     </nav>
   </header>
 
   <main id="main">
     <!-- Hero Band (Plain-language entry + Atmospheric Biological Neuron Network) -->
-    <section id="top" class="hero band-cream">
+    <section id="top" class="hero">
       <div class="hero-neuron-bg" aria-hidden="true">
+        <svg class="hero-wave-svg" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <defs>
+            <linearGradient id="hero-wave-grad" x1="8%" y1="92%" x2="96%" y2="8%">
+              <stop offset="0%" stop-color="#44aeff" stop-opacity="0.18" />
+              <stop offset="34%" stop-color="#18e299" stop-opacity="0.55" />
+              <stop offset="68%" stop-color="#baff24" stop-opacity="0.52" />
+              <stop offset="100%" stop-color="#18e299" stop-opacity="0.22" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#hero-wave-grad)" stroke-width="1.25">
+            <path d="M -80 570 C 260 470, 560 420, 860 270 C 1080 160, 1260 90, 1520 12" opacity="0.45" />
+            <path d="M -80 592 C 280 492, 590 434, 892 278 C 1110 166, 1280 104, 1520 28" opacity="0.62" />
+            <path d="M -80 614 C 310 510, 622 444, 924 286 C 1138 176, 1300 122, 1520 48" opacity="0.78" />
+            <path d="M -60 632 C 340 526, 654 452, 956 296 C 1166 188, 1320 142, 1520 72" opacity="0.90" />
+            <path d="M -20 644 C 374 538, 690 458, 990 308 C 1196 204, 1344 164, 1520 100" opacity="0.76" />
+            <path d="M 30 652 C 412 548, 728 462, 1024 322 C 1226 222, 1368 188, 1520 132" opacity="0.58" />
+            <path d="M 90 658 C 454 556, 768 468, 1060 338 C 1258 242, 1392 214, 1520 168" opacity="0.42" />
+            <path d="M 160 662 C 500 564, 812 474, 1100 356 C 1292 266, 1416 242, 1520 206" opacity="0.28" />
+          </g>
+        </svg>
         <canvas class="hero-neuron-canvas hero-neuron-far" id="hero-neurons-far"></canvas>
         <canvas class="hero-neuron-canvas hero-neuron-mid" id="hero-neurons-mid"></canvas>
         <canvas class="hero-neuron-canvas hero-neuron-near" id="hero-neurons-near"></canvas>
         <canvas class="hero-neuron-canvas hero-neuron-fx" id="hero-neurons-fx"></canvas>
         <div class="hero-neuron-veil"></div>
       </div>
-      <span class="hero-ill-tag" aria-hidden="true">Illustration · cortical neuron network</span>
       <div class="container">
+        <span class="hero-ill-tag" aria-hidden="true">Illustration · cortical neuron network</span>
         <div class="hero-copy">
           <div class="badge-pill badge-award">
-            <span aria-hidden="true">★</span>
-            1st Place · Claude Impact Lab Berlin 2026
+            <span>Claude Impact Lab Berlin 2026</span>
+            <span class="badge-award-chip">1st Place <span aria-hidden="true">›</span></span>
           </div>
           <h1>A sleep-reactivation toolbox that knows when not to trust itself.</h1>
           <p class="hero-lead">
-            While we sleep, brain cells can replay patterns from the day. <strong>Shift Happens (ReacDetect)</strong> checks whether standard lab detectors still work on glowing brain-cell videos - and stops any detector that fails basic practice tests.
+            While we sleep, brain cells can replay patterns from the day. <strong>Shift Happens (ReacDetect)</strong> checks whether standard lab detectors still work on glowing brain-cell videos — and stops any detector that fails basic practice tests.
           </p>
           <div class="hero-actions">
             <a class="pill-btn pill-btn-primary" href="https://batucani.github.io/shift-happens/app/" target="_blank" rel="noopener noreferrer">
-              Explore Live App <span class="arrow" aria-hidden="true">→</span>
+              Explore Live App <span class="arrow" aria-hidden="true">›</span>
             </a>
             <a class="pill-btn pill-btn-outline" href="https://github.com/BatuCani/shift-happens" target="_blank" rel="noopener noreferrer">
-              View on GitHub <span class="arrow" aria-hidden="true">→</span>
+              View on GitHub
             </a>
-            <a class="pill-btn pill-btn-outline" href="https://github.com/BatuCani/shift-happens#readme" target="_blank" rel="noopener noreferrer">
-              Read README <span class="arrow" aria-hidden="true">→</span>
+            <a class="hero-tertiary-link" href="https://github.com/BatuCani/shift-happens#readme" target="_blank" rel="noopener noreferrer">
+              Read README <span class="arrow" aria-hidden="true">›</span>
             </a>
           </div>
-          <div class="hero-meta">
-            <span>Plain-language guide first · Expert research below</span>
-            <span>4 Standard Detectors · 500 Random Shifts</span>
-            <span>Team: ZixiTang, Batu, youssef-110</span>
-          </div>
+        </div>
+
+        <div class="hero-meta" aria-label="Project specifications">
+          <span class="hero-meta-item">Detectors <span class="hero-meta-chip">4 standard</span></span>
+          <span class="hero-meta-item">Null <span class="hero-meta-chip">500 shifts</span></span>
+          <span class="hero-meta-item">Real cortex <span class="hero-meta-chip">6,920 cells</span></span>
+          <span class="hero-meta-item">Team <span class="hero-meta-chip">ZixiTang · Batu · youssef-110</span></span>
         </div>
 
         <!-- Plain-language visual panorama -->
@@ -2541,20 +163,20 @@
           <svg class="hs-defs" width="0" height="0" aria-hidden="true" focusable="false">
             <defs>
               <g id="hs-neuron"><g class="hs-cell"><path d="M0 -5 C0.6 -11 -0.8 -17 0.3 -24 M0.1 -15 L-5 -20.5 M0.2 -19.5 L4.6 -24 M-2.6 2.4 Q-6.6 4.6 -9 9.5 M2.6 2.4 Q6.4 4.8 8.6 9.6 M-0.4 4 Q-0.9 8 -1.8 12.5 M-6 6.8 L-9.4 6.2 M6.2 7 L9.4 5.6" /><path class="hs-soma" d="M0 -6.6 C2.7 -3.4 4.7 1 3.8 3.3 C2.1 4.8 -2.1 4.8 -3.8 3.3 C-4.7 1 -2.7 -3.4 0 -6.6 Z" /></g></g>
-              <clipPath id="hs-panel-clip"><rect width="320" height="262" rx="18" /></clipPath>
+              <clipPath id="hs-panel-clip"><rect width="320" height="262" rx="8" /></clipPath>
               <clipPath id="hs-trace-clip"><rect x="40" y="10" width="270" height="140" /></clipPath>
-              <radialGradient id="hs-g-gold"><stop offset="0" stop-color="#F2A81F" stop-opacity="1" /><stop offset="0.5" stop-color="#FCD97A" stop-opacity="0.7" /><stop offset="1" stop-color="#FCD97A" stop-opacity="0" /></radialGradient>
-              <radialGradient id="hs-g-mint"><stop offset="0" stop-color="#2E9A72" stop-opacity="0.95" /><stop offset="0.5" stop-color="#A7D4BD" stop-opacity="0.75" /><stop offset="1" stop-color="#A7D4BD" stop-opacity="0" /></radialGradient>
-              <radialGradient id="hs-g-sky"><stop offset="0" stop-color="#4E8FD0" stop-opacity="0.7" /><stop offset="0.5" stop-color="#A8C4E8" stop-opacity="0.45" /><stop offset="1" stop-color="#A8C4E8" stop-opacity="0" /></radialGradient>
+              <radialGradient id="hs-g-gold"><stop offset="0" stop-color="#eb9411" stop-opacity="0.95" /><stop offset="0.5" stop-color="#f5b83a" stop-opacity="0.65" /><stop offset="1" stop-color="#f5b83a" stop-opacity="0" /></radialGradient>
+              <radialGradient id="hs-g-mint"><stop offset="0" stop-color="#18e299" stop-opacity="0.95" /><stop offset="0.5" stop-color="#0c8c5e" stop-opacity="0.55" /><stop offset="1" stop-color="#18e299" stop-opacity="0" /></radialGradient>
+              <radialGradient id="hs-g-sky"><stop offset="0" stop-color="#0ea5e9" stop-opacity="0.72" /><stop offset="0.5" stop-color="#44aeff" stop-opacity="0.42" /><stop offset="1" stop-color="#44aeff" stop-opacity="0" /></radialGradient>
             </defs>
           </svg>
           <ol class="hs-steps" aria-label="How Shift Happens checks for sleep replay in four plain steps">
             <li class="hs-step hs-step-before">
               <svg class="hs-art" viewBox="0 0 320 262" aria-hidden="true" focusable="false">
 <g clip-path="url(#hs-panel-clip)">
-<rect width="320" height="262" fill="#EEF5FC" />
+<rect class="hs-panel-bg-before" width="320" height="262" fill="#f4f7f6" />
 <image class="hs-mouse" href="assets/hero_mouse_sleep.webp" x="39.1" y="2" width="241.8" height="184" />
-<rect x="10" y="190" width="300" height="64" rx="13" class="hs-strip" />
+<rect x="10" y="190" width="300" height="64" rx="8" class="hs-strip" />
 <circle class="hs-glow hs-glow-sky hs-solo hs-solo-1" cx="42" cy="231" r="15" />
 <circle class="hs-glow hs-glow-sky hs-solo hs-solo-2" cx="278" cy="228" r="15" />
 <use href="#hs-neuron" class="hs-use" transform="translate(42 232) scale(1.3)" />
@@ -2574,9 +196,9 @@
             <li class="hs-step hs-step-awake">
               <svg class="hs-art" viewBox="0 0 320 262" aria-hidden="true" focusable="false">
 <g clip-path="url(#hs-panel-clip)">
-<rect width="320" height="262" fill="#FFF8E1" />
+<rect class="hs-panel-bg-awake" width="320" height="262" fill="#faf7ef" />
 <image class="hs-mouse" href="assets/hero_mouse_awake.webp" x="39.1" y="2" width="241.8" height="184" />
-<rect x="10" y="190" width="300" height="64" rx="13" class="hs-strip" />
+<rect x="10" y="190" width="300" height="64" rx="8" class="hs-strip" />
 <path class="hs-link hs-link-awake" d="M88 228 Q111.0 201.4 134 234" />
 <path class="hs-link hs-link-awake" d="M134 234 Q182.0 202.4 230 235" />
 <circle class="hs-glow hs-glow-gold hs-seq-awake hs-seq-1" cx="88" cy="227" r="18" />
@@ -2599,9 +221,9 @@
             <li class="hs-step hs-step-after">
               <svg class="hs-art" viewBox="0 0 320 262" aria-hidden="true" focusable="false">
 <g clip-path="url(#hs-panel-clip)">
-<rect width="320" height="262" fill="#EEF7EC" />
+<rect class="hs-panel-bg-after" width="320" height="262" fill="#eff7f3" />
 <image class="hs-mouse" href="assets/hero_mouse_dream.webp" x="39.1" y="2" width="241.8" height="184" />
-<rect x="10" y="190" width="300" height="64" rx="13" class="hs-strip" />
+<rect x="10" y="190" width="300" height="64" rx="8" class="hs-strip" />
 <path class="hs-link hs-link-replay" d="M88 228 Q111.0 201.4 134 234" />
 <path class="hs-link hs-link-replay" d="M134 234 Q182.0 202.4 230 235" />
 <circle class="hs-glow hs-glow-mint hs-seq-replay hs-seq-1" cx="88" cy="227" r="18" />
@@ -2624,7 +246,7 @@
             <li class="hs-step hs-step-check">
               <svg class="hs-art" viewBox="0 0 320 262" aria-hidden="true" focusable="false">
 <g clip-path="url(#hs-panel-clip)">
-<rect width="320" height="262" fill="#FFFDF7" />
+<rect class="hs-panel-bg-check" width="320" height="262" fill="#f7f8f7" />
 <g clip-path="url(#hs-trace-clip)">
 <path class="hs-trace-ghost" d="M4.0 46.0 L6.0 46.0 L8.0 46.0 L10.0 46.0 L12.0 46.0 L14.0 46.0 L16.0 46.0 L18.0 46.0 L20.0 46.0 L22.0 46.0 L24.0 46.0 L26.0 46.0 L28.0 46.0 L30.0 46.0 L32.0 46.0 L34.0 46.0 L36.0 46.0 L38.0 46.0 L40.0 46.0 L42.0 46.0 L44.0 46.0 L46.0 46.0 L48.0 46.0 L50.0 46.0 L52.0 46.0 L54.0 29.8 L56.0 27.7 L58.0 29.0 L60.0 30.8 L62.0 32.7 L64.0 34.3 L66.0 35.8 L68.0 37.1 L70.0 38.2 L72.0 39.1 L74.0 40.0 L76.0 40.8 L78.0 41.4 L80.0 42.0 L82.0 42.5 L84.0 42.9 L86.0 43.3 L88.0 43.6 L90.0 43.9 L92.0 44.2 L94.0 44.4 L96.0 44.6 L98.0 44.8 L100.0 44.9 L102.0 45.1 L104.0 45.2 L106.0 45.3 L108.0 45.4 L110.0 45.5 L112.0 45.5 L114.0 45.6 L116.0 45.6 L118.0 45.7 L120.0 45.7 L122.0 45.8 L124.0 45.8 L126.0 45.8 L128.0 45.8 L130.0 45.9 L132.0 45.9 L134.0 45.9 L136.0 45.9 L138.0 45.9 L140.0 45.9 L142.0 45.9 L144.0 45.9 L146.0 46.0 L148.0 46.0 L150.0 46.0 L152.0 34.6 L154.0 33.2 L156.0 34.1 L158.0 35.4 L160.0 36.7 L162.0 37.8 L164.0 38.8 L166.0 39.7 L168.0 40.5 L170.0 41.2 L172.0 41.8 L174.0 42.3 L176.0 42.8 L178.0 43.2 L180.0 43.5 L182.0 43.8 L184.0 44.1 L186.0 44.3 L188.0 44.6 L190.0 44.7 L192.0 44.9 L194.0 45.0 L196.0 45.2 L198.0 45.3 L200.0 45.3 L202.0 45.4 L204.0 45.5 L206.0 45.6 L208.0 45.6 L210.0 45.7 L212.0 45.7 L214.0 45.7 L216.0 45.8 L218.0 45.8 L220.0 45.8 L222.0 45.8 L224.0 45.9 L226.0 45.9 L228.0 45.9 L230.0 45.9 L232.0 45.9 L234.0 45.9 L236.0 45.9 L238.0 31.3 L240.0 29.5 L242.0 30.6 L244.0 32.3 L246.0 34.0 L248.0 35.5 L250.0 36.8 L252.0 37.9 L254.0 38.9 L256.0 39.8 L258.0 40.6 L260.0 41.3 L262.0 41.9 L264.0 42.4 L266.0 42.8 L268.0 43.2 L270.0 43.6 L272.0 43.9 L274.0 44.1 L276.0 44.4 L278.0 44.6 L280.0 44.8 L282.0 44.9 L284.0 45.0 L286.0 45.2 L288.0 45.3 L290.0 45.4 L292.0 45.4 L294.0 45.5 L296.0 45.6 L298.0 45.6 L300.0 45.7 L302.0 45.7 L304.0 45.7 L306.0 45.8 L308.0 45.8 L310.0 45.8 L312.0 45.9 L314.0 45.9 L316.0 45.9" />
 <path class="hs-trace anim-shift-a" d="M4.0 46.0 L6.0 46.0 L8.0 46.0 L10.0 46.0 L12.0 46.0 L14.0 46.0 L16.0 46.0 L18.0 46.0 L20.0 46.0 L22.0 46.0 L24.0 46.0 L26.0 46.0 L28.0 46.0 L30.0 46.0 L32.0 46.0 L34.0 46.0 L36.0 46.0 L38.0 46.0 L40.0 46.0 L42.0 46.0 L44.0 46.0 L46.0 46.0 L48.0 46.0 L50.0 46.0 L52.0 46.0 L54.0 29.8 L56.0 27.7 L58.0 29.0 L60.0 30.8 L62.0 32.7 L64.0 34.3 L66.0 35.8 L68.0 37.1 L70.0 38.2 L72.0 39.1 L74.0 40.0 L76.0 40.8 L78.0 41.4 L80.0 42.0 L82.0 42.5 L84.0 42.9 L86.0 43.3 L88.0 43.6 L90.0 43.9 L92.0 44.2 L94.0 44.4 L96.0 44.6 L98.0 44.8 L100.0 44.9 L102.0 45.1 L104.0 45.2 L106.0 45.3 L108.0 45.4 L110.0 45.5 L112.0 45.5 L114.0 45.6 L116.0 45.6 L118.0 45.7 L120.0 45.7 L122.0 45.8 L124.0 45.8 L126.0 45.8 L128.0 45.8 L130.0 45.9 L132.0 45.9 L134.0 45.9 L136.0 45.9 L138.0 45.9 L140.0 45.9 L142.0 45.9 L144.0 45.9 L146.0 46.0 L148.0 46.0 L150.0 46.0 L152.0 34.6 L154.0 33.2 L156.0 34.1 L158.0 35.4 L160.0 36.7 L162.0 37.8 L164.0 38.8 L166.0 39.7 L168.0 40.5 L170.0 41.2 L172.0 41.8 L174.0 42.3 L176.0 42.8 L178.0 43.2 L180.0 43.5 L182.0 43.8 L184.0 44.1 L186.0 44.3 L188.0 44.6 L190.0 44.7 L192.0 44.9 L194.0 45.0 L196.0 45.2 L198.0 45.3 L200.0 45.3 L202.0 45.4 L204.0 45.5 L206.0 45.6 L208.0 45.6 L210.0 45.7 L212.0 45.7 L214.0 45.7 L216.0 45.8 L218.0 45.8 L220.0 45.8 L222.0 45.8 L224.0 45.9 L226.0 45.9 L228.0 45.9 L230.0 45.9 L232.0 45.9 L234.0 45.9 L236.0 45.9 L238.0 31.3 L240.0 29.5 L242.0 30.6 L244.0 32.3 L246.0 34.0 L248.0 35.5 L250.0 36.8 L252.0 37.9 L254.0 38.9 L256.0 39.8 L258.0 40.6 L260.0 41.3 L262.0 41.9 L264.0 42.4 L266.0 42.8 L268.0 43.2 L270.0 43.6 L272.0 43.9 L274.0 44.1 L276.0 44.4 L278.0 44.6 L280.0 44.8 L282.0 44.9 L284.0 45.0 L286.0 45.2 L288.0 45.3 L290.0 45.4 L292.0 45.4 L294.0 45.5 L296.0 45.6 L298.0 45.6 L300.0 45.7 L302.0 45.7 L304.0 45.7 L306.0 45.8 L308.0 45.8 L310.0 45.8 L312.0 45.9 L314.0 45.9 L316.0 45.9" />
@@ -2655,7 +277,7 @@
 <rect class="hs-bar" x="207.0" y="231.0" width="9.6" height="9.0" rx="2" />
 <rect class="hs-bar" x="218.8" y="234.4" width="9.6" height="5.6" rx="2" />
 <line class="hs-real" x1="272" y1="240" x2="272" y2="176" />
-<circle class="hs-glow hs-glow-gold hs-real-glow" cx="272" cy="174" r="16" />
+<circle class="hs-glow hs-glow-mint hs-real-glow" cx="272" cy="174" r="16" />
 <circle class="hs-real-dot" cx="272" cy="174" r="4.8" />
 </g>
 </svg>
@@ -2673,8 +295,8 @@
             </div>
           </div>
           <div class="hero-schematic-caption">
-            <span><strong>The core question:</strong> Did the brain replay awake cell patterns during later sleep - and can we trust the tool saying so?</span>
-            <span><strong>Scroll down:</strong> 3-part plain guide first, then full research figures for scientists.</span>
+            <span><strong>The core question:</strong> Did the brain replay awake cell patterns during later sleep — and can we trust the tool saying so?</span>
+            <span><strong>Scroll down:</strong> Plain-language guide first → full research figures for scientists below.</span>
           </div>
         </div>
       </div>
@@ -2683,9 +305,9 @@
     <!-- Plain-Language Visual Guide (For Non-Scientists) -->
     <section id="plain-guide" class="section">
       <div class="container">
-        <div class="plain-header">
+        <div class="plain-header rail-tick-anchor">
           <span class="eyebrow">Start Here · In Plain English</span>
-          <h2>The whole project in three simple pictures</h2>
+          <h2>The whole project in three simple pictures.<span class="h2-muted">Sleep replay, slow glow, and a fair test.</span></h2>
           <p>No neuroscience degree needed. Here is what sleep replay is, why glowing brain movies fool older tools, and how Shift Happens keeps the answer honest.</p>
         </div>
 
@@ -2693,42 +315,42 @@
           <!-- Card 1: What sleep reactivation is -->
           <article class="plain-card">
             <div class="plain-card-top">
-              <span class="plain-step-tag plain-step-1">1 · The Idea</span>
-              <span class="muted" style="font-size:0.8rem;font-weight:700;">Sleep Replay</span>
+              <span class="badge-pill badge-muted">1 · The Idea</span>
+              <span class="plain-card-sub">Sleep Replay</span>
             </div>
             <div class="plain-art plain-art-blue">
-              <svg viewBox="0 0 320 156" role="img" aria-label="Illustration of brain cells lighting up together while awake and replaying the same pattern during later sleep" style="width:100%;height:auto;">
+              <svg viewBox="0 0 320 156" role="img" aria-label="Illustration of brain cells lighting up together while awake and replaying the same pattern during later sleep">
                 <!-- Three columns inside diagram -->
-                <rect x="8" y="12" width="92" height="114" rx="14" fill="#FFFFFF" stroke="#BCD9F1" stroke-width="1.4"/>
-                <text x="54" y="30" text-anchor="middle" font-family="Mulish, sans-serif" font-size="10" font-weight="800" fill="#1F6198">BEFORE</text>
-                <circle cx="32" cy="58" r="6.5" fill="#F6F7F9" stroke="#7185A5" stroke-width="1.5"/>
-                <circle cx="72" cy="52" r="6.5" fill="#A8C4E8" stroke="#22293F" stroke-width="1.4"/>
-                <circle cx="48" cy="96" r="6.5" fill="#F6F7F9" stroke="#7185A5" stroke-width="1.5"/>
-                <circle cx="78" cy="92" r="6.5" fill="#F6F7F9" stroke="#7185A5" stroke-width="1.5"/>
-                <text x="54" y="118" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9.5" fill="#4F5B70">Random</text>
+                <rect x="8" y="12" width="92" height="114" rx="8" class="svg-panel" stroke-width="1.2"/>
+                <text x="54" y="30" text-anchor="middle" font-size="9.5" class="svg-label-blue">BEFORE</text>
+                <circle cx="32" cy="58" r="6.5" class="svg-node-idle" stroke-width="1.4"/>
+                <circle cx="72" cy="52" r="6.5" class="svg-node-blue" stroke-width="1.3"/>
+                <circle cx="48" cy="96" r="6.5" class="svg-node-idle" stroke-width="1.4"/>
+                <circle cx="78" cy="92" r="6.5" class="svg-node-idle" stroke-width="1.4"/>
+                <text x="54" y="118" text-anchor="middle" font-size="9.5" class="svg-label-muted">Random</text>
 
-                <rect x="114" y="12" width="92" height="114" rx="14" fill="#FFF8E1" stroke="#FFE08A" stroke-width="1.4"/>
-                <text x="160" y="30" text-anchor="middle" font-family="Mulish, sans-serif" font-size="10" font-weight="800" fill="#5A4304">AWAKE</text>
-                <line x1="138" y1="60" x2="176" y2="52" stroke="#B84D2B" stroke-width="2"/>
-                <line x1="176" y1="52" x2="156" y2="94" stroke="#B84D2B" stroke-width="2"/>
-                <circle cx="138" cy="60" r="7.5" fill="#FCD97A" stroke="#22293F" stroke-width="1.6" class="anim-replay"/>
-                <circle cx="176" cy="52" r="7.5" fill="#FCD97A" stroke="#22293F" stroke-width="1.6" class="anim-replay"/>
-                <circle cx="156" cy="94" r="7.5" fill="#FCD97A" stroke="#22293F" stroke-width="1.6" class="anim-replay"/>
-                <circle cx="186" cy="94" r="5.5" fill="#FFFFFF" stroke="#7185A5" stroke-width="1.3"/>
-                <text x="160" y="118" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9.5" fill="#5A4304">Team fires</text>
+                <rect x="114" y="12" width="92" height="114" rx="8" class="svg-panel-amber" stroke-width="1.2"/>
+                <text x="160" y="30" text-anchor="middle" font-size="9.5" class="svg-label-amber">AWAKE</text>
+                <line x1="138" y1="60" x2="176" y2="52" class="svg-stroke-amber" stroke-width="1.8"/>
+                <line x1="176" y1="52" x2="156" y2="94" class="svg-stroke-amber" stroke-width="1.8"/>
+                <circle cx="138" cy="60" r="7.5" class="svg-node-amber anim-replay" stroke-width="1.4"/>
+                <circle cx="176" cy="52" r="7.5" class="svg-node-amber anim-replay" stroke-width="1.4"/>
+                <circle cx="156" cy="94" r="7.5" class="svg-node-amber anim-replay" stroke-width="1.4"/>
+                <circle cx="186" cy="94" r="5.5" class="svg-node-idle" stroke-width="1.3"/>
+                <text x="160" y="118" text-anchor="middle" font-size="9.5" class="svg-label-amber">Team fires</text>
 
-                <rect x="220" y="12" width="92" height="114" rx="14" fill="#EEF7EC" stroke="#A5D07A" stroke-width="1.4"/>
-                <text x="266" y="30" text-anchor="middle" font-family="Mulish, sans-serif" font-size="10" font-weight="800" fill="#345016">AFTER</text>
-                <line x1="244" y1="60" x2="282" y2="52" stroke="#557F22" stroke-width="2"/>
-                <line x1="282" y1="52" x2="262" y2="94" stroke="#557F22" stroke-width="2"/>
-                <circle cx="244" cy="60" r="7.5" fill="#A7D4BD" stroke="#22293F" stroke-width="1.6" class="anim-replay-delay"/>
-                <circle cx="282" cy="52" r="7.5" fill="#A7D4BD" stroke="#22293F" stroke-width="1.6" class="anim-replay-delay"/>
-                <circle cx="262" cy="94" r="7.5" fill="#A7D4BD" stroke="#22293F" stroke-width="1.6" class="anim-replay-delay"/>
-                <circle cx="292" cy="94" r="5.5" fill="#FFFFFF" stroke="#7185A5" stroke-width="1.3"/>
-                <text x="266" y="118" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9.5" fill="#345016">Same team</text>
+                <rect x="220" y="12" width="92" height="114" rx="8" class="svg-panel-brand" stroke-width="1.2"/>
+                <text x="266" y="30" text-anchor="middle" font-size="9.5" class="svg-label-brand">AFTER</text>
+                <line x1="244" y1="60" x2="282" y2="52" class="svg-stroke-brand" stroke-width="1.8"/>
+                <line x1="282" y1="52" x2="262" y2="94" class="svg-stroke-brand" stroke-width="1.8"/>
+                <circle cx="244" cy="60" r="7.5" class="svg-node-brand anim-replay-delay" stroke-width="1.4"/>
+                <circle cx="282" cy="52" r="7.5" class="svg-node-brand anim-replay-delay" stroke-width="1.4"/>
+                <circle cx="262" cy="94" r="7.5" class="svg-node-brand anim-replay-delay" stroke-width="1.4"/>
+                <circle cx="292" cy="94" r="5.5" class="svg-node-idle" stroke-width="1.3"/>
+                <text x="266" y="118" text-anchor="middle" font-size="9.5" class="svg-label-brand">Same team</text>
 
                 <!-- Bottom caption inside SVG -->
-                <text x="160" y="146" text-anchor="middle" font-family="Mulish, sans-serif" font-size="10.5" font-weight="700" fill="#22293F">Replay = After matches Awake more than Before</text>
+                <text x="160" y="146" text-anchor="middle" font-size="10.5" class="svg-caption">Replay = After matches Awake more than Before</text>
               </svg>
             </div>
             <h3>What is sleep reactivation?</h3>
@@ -2743,33 +365,33 @@
           <!-- Card 2: What the problem is -->
           <article class="plain-card">
             <div class="plain-card-top">
-              <span class="plain-step-tag plain-step-2">2 · The Problem</span>
-              <span class="muted" style="font-size:0.8rem;font-weight:700;">Slow Glow</span>
+              <span class="badge-pill badge-muted">2 · The Problem</span>
+              <span class="plain-card-sub">Slow Glow</span>
             </div>
             <div class="plain-art plain-art-yellow">
-              <svg viewBox="0 0 320 156" role="img" aria-label="Comparison of crisp electrical spikes versus slow glowing calcium waves that overlap and trigger false alarms" style="width:100%;height:auto;">
+              <svg viewBox="0 0 320 156" role="img" aria-label="Comparison of crisp electrical spikes versus slow glowing calcium waves that overlap and trigger false alarms">
                 <!-- Top track: Sharp electrical spikes -->
-                <rect x="8" y="10" width="304" height="54" rx="12" fill="#FFFFFF" stroke="#DADDE4" stroke-width="1.3"/>
-                <text x="20" y="27" font-family="Mulish, sans-serif" font-size="10" font-weight="800" fill="#1F6198">OLDER RECORDINGS: SHARP ELECTRICAL TICKS</text>
-                <line x1="20" y1="52" x2="300" y2="52" stroke="#DADDE4" stroke-width="1.4"/>
-                <line x1="48" y1="52" x2="48" y2="34" stroke="#1F6198" stroke-width="2.4" stroke-linecap="round"/>
-                <line x1="94" y1="52" x2="94" y2="37" stroke="#1F6198" stroke-width="2.4" stroke-linecap="round"/>
-                <line x1="158" y1="52" x2="158" y2="34" stroke="#1F6198" stroke-width="2.4" stroke-linecap="round"/>
-                <line x1="214" y1="52" x2="214" y2="38" stroke="#1F6198" stroke-width="2.4" stroke-linecap="round"/>
-                <line x1="268" y1="52" x2="268" y2="34" stroke="#1F6198" stroke-width="2.4" stroke-linecap="round"/>
+                <rect x="8" y="10" width="304" height="54" rx="8" class="svg-panel" stroke-width="1.2"/>
+                <text x="20" y="27" font-size="9.5" class="svg-label-blue">OLDER RECORDINGS: SHARP ELECTRICAL TICKS</text>
+                <line x1="20" y1="52" x2="300" y2="52" class="svg-gridline" stroke-width="1.2"/>
+                <line x1="48" y1="52" x2="48" y2="34" class="svg-stroke-blue" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="94" y1="52" x2="94" y2="37" class="svg-stroke-blue" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="158" y1="52" x2="158" y2="34" class="svg-stroke-blue" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="214" y1="52" x2="214" y2="38" class="svg-stroke-blue" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="268" y1="52" x2="268" y2="34" class="svg-stroke-blue" stroke-width="2.2" stroke-linecap="round"/>
 
                 <!-- Bottom track: Slow lingering glow -->
-                <rect x="8" y="72" width="304" height="62" rx="12" fill="#FFF0E8" stroke="#F3A594" stroke-width="1.4"/>
-                <text x="20" y="89" font-family="Mulish, sans-serif" font-size="10" font-weight="800" fill="#702E19">CALCIUM MOVIES: SLOW LINGERING GLOW</text>
+                <rect x="8" y="72" width="304" height="62" rx="8" class="svg-panel-error" stroke-width="1.2"/>
+                <text x="20" y="89" font-size="9.5" class="svg-label-error">CALCIUM MOVIES: SLOW LINGERING GLOW</text>
                 <!-- Overlapping shaded humps -->
-                <path d="M22 122 C36 122, 44 96, 56 96 C72 96, 84 122, 118 122 Z" fill="#FCD97A" fill-opacity="0.7" class="anim-glow"/>
-                <path d="M74 122 C92 122, 102 98, 116 98 C134 98, 150 122, 192 122 Z" fill="#F3A594" fill-opacity="0.58" class="anim-glow"/>
-                <path d="M168 122 C186 122, 196 96, 210 96 C228 96, 246 122, 294 122 Z" fill="#FCD97A" fill-opacity="0.7" class="anim-glow"/>
-                <path d="M22 122 C36 122, 44 96, 56 96 C72 96, 84 122, 118 122" fill="none" stroke="#B84D2B" stroke-width="2"/>
-                <path d="M74 122 C92 122, 102 98, 116 98 C134 98, 150 122, 192 122" fill="none" stroke="#702E19" stroke-width="2"/>
-                <path d="M168 122 C186 122, 196 96, 210 96 C228 96, 246 122, 294 122" fill="none" stroke="#B84D2B" stroke-width="2"/>
+                <path d="M22 122 C36 122, 44 96, 56 96 C72 96, 84 122, 118 122 Z" class="svg-glow-amber anim-glow"/>
+                <path d="M74 122 C92 122, 102 98, 116 98 C134 98, 150 122, 192 122 Z" class="svg-glow-error anim-glow"/>
+                <path d="M168 122 C186 122, 196 96, 210 96 C228 96, 246 122, 294 122 Z" class="svg-glow-amber anim-glow"/>
+                <path d="M22 122 C36 122, 44 96, 56 96 C72 96, 84 122, 118 122" fill="none" class="svg-stroke-amber" stroke-width="1.8"/>
+                <path d="M74 122 C92 122, 102 98, 116 98 C134 98, 150 122, 192 122" fill="none" class="svg-stroke-error" stroke-width="1.8"/>
+                <path d="M168 122 C186 122, 196 96, 210 96 C228 96, 246 122, 294 122" fill="none" class="svg-stroke-amber" stroke-width="1.8"/>
 
-                <text x="160" y="150" text-anchor="middle" font-family="Mulish, sans-serif" font-size="10.5" font-weight="700" fill="#702E19">Overlapping glow fools old math on pure noise (50/50)</text>
+                <text x="160" y="150" text-anchor="middle" font-size="9.8" class="svg-caption-error">Overlapping glow fools old math on pure noise (50/50)</text>
               </svg>
             </div>
             <h3>Why do standard tools break?</h3>
@@ -2784,42 +406,42 @@
           <!-- Card 3: What the toolbox does -->
           <article class="plain-card">
             <div class="plain-card-top">
-              <span class="plain-step-tag plain-step-3">3 · The Toolbox</span>
-              <span class="muted" style="font-size:0.8rem;font-weight:700;">Fair Test</span>
+              <span class="badge-pill badge-green">3 · The Toolbox</span>
+              <span class="plain-card-sub">Fair Test</span>
             </div>
             <div class="plain-art plain-art-green">
-              <svg viewBox="0 0 320 156" role="img" aria-label="Diagram showing circular timeline shifting, four detectors taking a practice exam where two pass and two fail, and an honest verdict output" style="width:100%;height:auto;">
+              <svg viewBox="0 0 320 156" role="img" aria-label="Diagram showing circular timeline shifting, four detectors taking a practice exam where two pass and two fail, and an honest verdict output">
                 <!-- Top: Shift each cell's timeline -->
-                <rect x="8" y="10" width="304" height="50" rx="12" fill="#FFFFFF" stroke="#A5D07A" stroke-width="1.3"/>
-                <text x="20" y="26" font-family="Mulish, sans-serif" font-size="10" font-weight="800" fill="#345016">A · SHIFT EACH CELL'S TIMELINE (500×)</text>
+                <rect x="8" y="10" width="304" height="50" rx="8" class="svg-panel-brand" stroke-width="1.2"/>
+                <text x="20" y="26" font-size="9.5" class="svg-label-brand">A · SHIFT EACH CELL'S TIMELINE (500×)</text>
                 <g class="anim-shift-a">
-                  <rect x="24" y="34" width="76" height="8" rx="4" fill="#A8C4E8"/>
-                  <rect x="108" y="34" width="44" height="8" rx="4" fill="#1F6198"/>
-                  <rect x="160" y="34" width="110" height="8" rx="4" fill="#A8C4E8"/>
+                  <rect x="24" y="34" width="76" height="8" rx="3" class="svg-bar-blue-soft"/>
+                  <rect x="108" y="34" width="44" height="8" rx="3" class="svg-fill-blue"/>
+                  <rect x="160" y="34" width="110" height="8" rx="3" class="svg-bar-blue-soft"/>
                 </g>
                 <g class="anim-shift-b">
-                  <rect x="44" y="46" width="110" height="8" rx="4" fill="#A7D4BD"/>
-                  <rect x="162" y="46" width="44" height="8" rx="4" fill="#557F22"/>
-                  <rect x="214" y="46" width="76" height="8" rx="4" fill="#A7D4BD"/>
+                  <rect x="44" y="46" width="110" height="8" rx="3" class="svg-bar-brand-soft"/>
+                  <rect x="162" y="46" width="44" height="8" rx="3" class="svg-fill-brand"/>
+                  <rect x="214" y="46" width="76" height="8" rx="3" class="svg-bar-brand-soft"/>
                 </g>
 
                 <!-- Bottom: Practice exam gate -->
-                <rect x="8" y="68" width="304" height="66" rx="12" fill="#FFFFFF" stroke="#DADDE4" stroke-width="1.3"/>
-                <text x="20" y="85" font-family="Mulish, sans-serif" font-size="10" font-weight="800" fill="#22293F">B · PRACTICE EXAM BEFORE VOTING</text>
+                <rect x="8" y="68" width="304" height="66" rx="8" class="svg-panel" stroke-width="1.2"/>
+                <text x="20" y="85" font-size="9.5" class="svg-label">B · PRACTICE EXAM BEFORE VOTING</text>
 
-                <rect x="20" y="94" width="60" height="30" rx="8" fill="#DDEFCD" stroke="#557F22" stroke-width="1.3"/>
-                <text x="50" y="113" text-anchor="middle" font-family="Mulish, sans-serif" font-size="11" font-weight="800" fill="#345016">M1 ✓</text>
+                <rect x="20" y="94" width="60" height="30" rx="6" class="svg-panel-brand" stroke-width="1.2"/>
+                <text x="50" y="113" text-anchor="middle" font-size="11" class="svg-label-brand">M1 ✓</text>
 
-                <rect x="92" y="94" width="60" height="30" rx="8" fill="#FFE2D4" stroke="#B84D2B" stroke-width="1.3"/>
-                <text x="122" y="113" text-anchor="middle" font-family="Mulish, sans-serif" font-size="11" font-weight="800" fill="#702E19">M2 ✕</text>
+                <rect x="92" y="94" width="60" height="30" rx="6" class="svg-panel-error" stroke-width="1.2"/>
+                <text x="122" y="113" text-anchor="middle" font-size="11" class="svg-label-error">M2 ✕</text>
 
-                <rect x="164" y="94" width="60" height="30" rx="8" fill="#DCEBF8" stroke="#1F6198" stroke-width="1.3"/>
-                <text x="194" y="113" text-anchor="middle" font-family="Mulish, sans-serif" font-size="11" font-weight="800" fill="#1A4F7D">M3 ✓</text>
+                <rect x="164" y="94" width="60" height="30" rx="6" class="svg-panel-blue" stroke-width="1.2"/>
+                <text x="194" y="113" text-anchor="middle" font-size="11" class="svg-label-blue">M3 ✓</text>
 
-                <rect x="236" y="94" width="60" height="30" rx="8" fill="#FFE2D4" stroke="#B84D2B" stroke-width="1.3"/>
-                <text x="266" y="113" text-anchor="middle" font-family="Mulish, sans-serif" font-size="11" font-weight="800" fill="#702E19">M4 ✕</text>
+                <rect x="236" y="94" width="60" height="30" rx="6" class="svg-panel-error" stroke-width="1.2"/>
+                <text x="266" y="113" text-anchor="middle" font-size="11" class="svg-label-error">M4 ✕</text>
 
-                <text x="160" y="150" text-anchor="middle" font-family="Mulish, sans-serif" font-size="10.5" font-weight="700" fill="#345016">Only tested detectors vote - no guessing allowed</text>
+                <text x="160" y="150" text-anchor="middle" font-size="10" class="svg-caption-brand">Only tested detectors vote - no guessing allowed</text>
               </svg>
             </div>
             <h3>What does Shift Happens do?</h3>
@@ -2837,10 +459,10 @@
     <!-- Realistic Neurons & Real Two-Photon Cortex Showcase (#neurons) -->
     <section id="neurons" class="section neurons-band">
       <div class="container">
-        <div class="neurons-header">
+        <div class="neurons-header rail-tick-anchor">
           <div class="neurons-header-copy">
             <span class="eyebrow">Inside the Microscope · Illustration &amp; Real Data</span>
-            <h2>What glowing cortical neurons look like - up close and across 6,920 real cells</h2>
+            <h2>What glowing cortical neurons look like.<span class="h2-muted">Up close and across 6,920 real cells.</span></h2>
             <p>
               Under a two-photon microscope, a genetically encoded calcium indicator makes active brain cells emit light. Left: a stylized close-up of a branching cortical neuron. Right: all <strong>6,920 real neuron positions</strong> from the analyzed RIKEN <span class="mono">mouse05</span> recording playing back their actual measured calcium activity at 7.65 Hz.
             </p>
@@ -2902,10 +524,10 @@
                 <span class="stage-overlay-pill stage-overlay-right" id="fov-meta-badge">7.65 Hz · Split A</span>
                 <div class="fov-legend-bar" id="fov-legend-bar">
                   <div class="fov-legend-items" id="fov-legend-items">
-                    <span class="fov-swatch"><span class="fov-dot" style="background:#526A8A;"></span>6,620 cortical neighbors</span>
-                    <span class="fov-swatch"><span class="fov-dot" style="background:#6EE7B7;"></span>Top 300 analyzed cells (glow = real dF/F)</span>
+                    <span class="fov-swatch"><span class="fov-dot fov-dot-neighbor"></span>6,620 cortical neighbors</span>
+                    <span class="fov-swatch"><span class="fov-dot fov-dot-emerald"></span>Top 300 analyzed cells (glow = real dF/F)</span>
                   </div>
-                  <span class="mono" id="fov-active-count" style="font-size:0.72rem;color:#93C5FD;">Loading real traces...</span>
+                  <span class="mono fov-active-count" id="fov-active-count">Loading real traces...</span>
                 </div>
               </div>
             </div>
@@ -2919,7 +541,7 @@
             <div class="traces-box">
               <div class="traces-box-head">
                 <span>Live synchronized traces of 6 active <span class="mono">mouse05</span> cells</span>
-                <span style="color:#6EE7B7;">Curve: raw dF/F glow · Ticks: OASIS spikes</span>
+                <span class="traces-box-legend">Curve: raw dF/F glow · Ticks: OASIS spikes</span>
               </div>
               <canvas class="traces-canvas" id="riken-traces-canvas" role="img" aria-label="Synchronized fluorescence and deconvolved spike traces for six real mouse05 cortical neurons."></canvas>
             </div>
@@ -2936,8 +558,8 @@
     <section class="section">
       <div class="container">
         <div>
-          <p class="statement-lead">
-            The toolbox finds replay in 8 of 8 known rat recordings - and honestly reports "not enough evidence" on the public mouse calcium recording.
+          <p class="statement-lead rail-tick-anchor">
+            The toolbox finds replay in 8 of 8 known rat recordings - <span class="h2-muted">and honestly reports "not enough evidence" on the public mouse calcium recording.</span>
           </p>
 
           <div class="pillar-grid">
@@ -2949,12 +571,12 @@
                 <div class="bar-row">
                   <span>Old bound</span>
                   <div class="bar-track"><div class="bar-fill-orange" style="width:100%;"></div></div>
-                  <span class="tnum" style="text-align:right;color:var(--orange-700);">50/50</span>
+                  <span class="tnum bar-val-err">50/50</span>
                 </div>
                 <div class="bar-row">
                   <span>N1 shift</span>
                   <div class="bar-track"><div class="bar-fill-green" style="width:4%;"></div></div>
-                  <span class="tnum" style="text-align:right;color:var(--green-800);">2/50</span>
+                  <span class="tnum bar-val-ok">2/50</span>
                 </div>
               </div>
             </div>
@@ -2964,7 +586,7 @@
               <h3>Known replay detected cleanly</h3>
               <p>On DANDI:000044 rat hippocampus recordings with established sleep replay, PCA (M3) and ICA (M4) say "yes" in all 8 sessions (p = 0.002).</p>
               <div class="mini-viz-box" aria-label="8 of 8 DANDI rat sessions detected by M3 PCA">
-                <div style="font-size:0.76rem;font-weight:700;color:var(--muted-foreground);margin-bottom:0.45rem;">DANDI:000044 rat sessions (M3 PCA)</div>
+                <div class="mini-viz-label">DANDI:000044 rat sessions (M3 PCA)</div>
                 <div class="dot-row">
                   <span class="session-dot session-dot-yes" title="Achilles_10252013">✓</span>
                   <span class="session-dot session-dot-yes" title="Achilles_11012013">✓</span>
@@ -2983,11 +605,11 @@
               <h3>Honest verdict on mouse data</h3>
               <p>On RIKEN <span class="mono">mouse05</span> calcium data, no counted method says "yes" and only M1 qualifies in both splits. The locked rule outputs <em>Not enough evidence</em>.</p>
               <div class="mini-viz-box" aria-label="RIKEN mouse05 Split A 0 of 2 counted methods yes, Split B 0 of 1 counted method yes">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;font-size:0.78rem;font-weight:700;">
-                  <span class="badge-pill badge-muted" style="padding:0.2rem 0.6rem;">Split A: 0/2 yes</span>
-                  <span class="badge-pill badge-muted" style="padding:0.2rem 0.6rem;">Split B: 0/1 yes</span>
+                <div class="mini-viz-badges">
+                  <span class="badge-pill badge-muted">Split A: 0/2 yes</span>
+                  <span class="badge-pill badge-muted">Split B: 0/1 yes</span>
                 </div>
-                <div style="margin-top:0.45rem;font-size:0.78rem;font-weight:800;color:var(--blue-800);">Verdict: Not enough evidence</div>
+                <div class="mini-viz-verdict">Verdict: Not enough evidence</div>
               </div>
             </div>
           </div>
@@ -3009,9 +631,9 @@
       <div class="container">
         <div class="band-blue band-boxed">
           <div class="split-2">
-            <div>
+            <div class="rail-tick-anchor">
               <span class="eyebrow">01 · The Open Problem</span>
-              <h2>Why spike-era reactivation tests cannot be trusted blindly on calcium data</h2>
+              <h2>Why spike-era reactivation tests break on calcium data.<span class="h2-muted">Slow glow turns pure noise into false alarms.</span></h2>
               <p>
                 When an animal experiences a task, groups of neurons fire together. If those co-activity patterns reappear during subsequent NREM sleep (<strong>POST</strong>) more strongly than during sleep beforehand (<strong>PRE</strong>), neuroscientists call it <strong>reactivation</strong>.
               </p>
@@ -3021,11 +643,11 @@
                 <div class="compare-card">
                   <h4>Electrodes (Spikes)</h4>
                   <svg viewBox="0 0 180 34" aria-hidden="true" style="width:100%;height:34px;">
-                    <line x1="6" y1="28" x2="174" y2="28" stroke="#DADDE4" stroke-width="1.4"/>
-                    <line x1="26" y1="28" x2="26" y2="8" stroke="#1F6198" stroke-width="2.2" stroke-linecap="round"/>
-                    <line x1="58" y1="28" x2="58" y2="12" stroke="#1F6198" stroke-width="2.2" stroke-linecap="round"/>
-                    <line x1="104" y1="28" x2="104" y2="8" stroke="#1F6198" stroke-width="2.2" stroke-linecap="round"/>
-                    <line x1="146" y1="28" x2="146" y2="10" stroke="#1F6198" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="6" y1="28" x2="174" y2="28" class="svg-gridline" stroke-width="1.4"/>
+                    <line x1="26" y1="28" x2="26" y2="8" class="svg-stroke-blue" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="58" y1="28" x2="58" y2="12" class="svg-stroke-blue" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="104" y1="28" x2="104" y2="8" class="svg-stroke-blue" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="146" y1="28" x2="146" y2="10" class="svg-stroke-blue" stroke-width="2.2" stroke-linecap="round"/>
                   </svg>
                   <ul>
                     <li>Sparse, fast action potentials</li>
@@ -3037,9 +659,9 @@
                 <div class="compare-card compare-card-warn">
                   <h4>Two-Photon Calcium</h4>
                   <svg viewBox="0 0 180 34" aria-hidden="true" style="width:100%;height:34px;">
-                    <line x1="6" y1="28" x2="174" y2="28" stroke="#F3A594" stroke-width="1.4"/>
-                    <path d="M12 28 C26 28, 32 8, 44 8 C60 8, 72 28, 102 28" fill="#FCD97A" fill-opacity="0.55" stroke="#B84D2B" stroke-width="2"/>
-                    <path d="M68 28 C86 28, 96 10, 110 10 C128 10, 144 28, 170 28" fill="#F3A594" fill-opacity="0.45" stroke="#702E19" stroke-width="2"/>
+                    <line x1="6" y1="28" x2="174" y2="28" class="svg-stroke-error" stroke-opacity="0.45" stroke-width="1.4"/>
+                    <path d="M12 28 C26 28, 32 8, 44 8 C60 8, 72 28, 102 28" class="svg-glow-amber svg-stroke-amber" stroke-width="1.8"/>
+                    <path d="M68 28 C86 28, 96 10, 110 10 C128 10, 144 28, 170 28" class="svg-glow-error svg-stroke-error" stroke-width="1.8"/>
                   </svg>
                   <ul>
                     <li>Thousands of cells (6,920 in RIKEN)</li>
@@ -3053,7 +675,7 @@
                 "A systematic review and analysis of this possibility [firing-rate confound] is still missing in the field ... a systemic variation of bin size and its impact on pattern detection is lacking."
                 <cite>Tingley &amp; Peyrache (2020), Phil. Trans. R. Soc. B 375: 20190231, §3b-v (quoted in research/briefing.md)</cite>
               </div>
-              <p class="muted" style="font-size:0.92rem;">
+              <p class="section-note">
                 Even on spike data, methods often disagree on the same recording. Before asking whether a mouse calcium session shows sleep reactivation, the toolbox first asks: <strong>which methods actually work on calcium-like data?</strong>
               </p>
             </div>
@@ -3079,61 +701,61 @@
     <!-- Section 2: Approach, Pipeline & Four Methods -->
     <section id="pipeline" class="section">
       <div class="container">
-        <div class="split-2" style="align-items: center;">
-          <div>
+        <div class="split-2 split-2-center">
+          <div class="rail-tick-anchor">
             <span class="eyebrow">02 · Approach &amp; Pipeline</span>
-            <h2>One shared circular-shift null, four standard methods, strict eligibility gates</h2>
+            <h2>One shared circular-shift null, four standard methods.<span class="h2-muted">Enforced by strict eligibility gates.</span></h2>
             <p>
               The project name - <strong>Shift Happens</strong> - comes from the shared <strong>N1 null model</strong>: every neuron's trace is circularly shifted by its own random offset <strong>500 times</strong> (<span class="mono">seed = 0</span>), strictly within one recording split.
             </p>
-            <p class="muted" style="font-size:0.93rem;">
+            <p class="section-note">
               Each neuron keeps its exact slow calcium autocorrelation, while cross-neuron synchrony is destroyed. One-sided <span class="mono">p = (1 + count(null ≥ obs)) / 501</span> (floor <span class="mono">0.002</span>, <span class="mono">α = 0.05</span>).
             </p>
           </div>
 
           <!-- Annotated SVG diagram of N1 Circular Shift -->
           <div class="diagram-card">
-            <svg viewBox="0 0 500 186" role="img" aria-labelledby="n1-shift-title n1-shift-desc" style="width:100%;height:auto;">
+            <svg viewBox="0 0 500 186" role="img" aria-labelledby="n1-shift-title n1-shift-desc">
               <title id="n1-shift-title">How the N1 circular-shift null preserves autocorrelation while breaking synchrony</title>
               <desc id="n1-shift-desc">Left panel shows three aligned neuron traces firing at the same time. Right panel shows each trace shifted circularly by a different random offset, wrapping the tail around to the front so each cell keeps its slow wave shape while aligned bursts break apart.</desc>
 
               <!-- Left: Original -->
-              <rect x="8" y="10" width="206" height="148" rx="14" fill="#FFFFFF" stroke="#DADDE4" stroke-width="1.4"/>
-              <text x="24" y="31" font-family="Mulish, sans-serif" font-size="10.5" font-weight="800" fill="#22293F">ORIGINAL RECORDING</text>
-              <rect x="88" y="42" width="44" height="92" rx="8" fill="#FFF8E1" stroke="#FFE08A" stroke-width="1.2"/>
-              <text x="110" y="148" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9.5" font-weight="700" fill="#5A4304">Aligned burst</text>
+              <rect x="8" y="10" width="206" height="148" rx="8" class="svg-panel" stroke-width="1.2"/>
+              <text x="24" y="31" font-size="10" class="svg-label">ORIGINAL RECORDING</text>
+              <rect x="88" y="42" width="44" height="92" rx="6" class="svg-panel-amber" stroke-width="1.1"/>
+              <text x="110" y="148" text-anchor="middle" font-size="9.5" class="svg-label-amber">Aligned burst</text>
 
-              <text x="24" y="64" font-family="Mulish, sans-serif" font-size="10" font-weight="700" fill="#4F5B70">Cell A</text>
-              <path d="M58 66 L90 66 C98 66, 102 48, 110 48 C118 48, 122 66, 134 66 L198 66" fill="none" stroke="#1F6198" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="24" y="64" font-size="10" class="svg-label-muted">Cell A</text>
+              <path d="M58 66 L90 66 C98 66, 102 48, 110 48 C118 48, 122 66, 134 66 L198 66" fill="none" class="svg-stroke-blue" stroke-width="2" stroke-linecap="round"/>
 
-              <text x="24" y="96" font-family="Mulish, sans-serif" font-size="10" font-weight="700" fill="#4F5B70">Cell B</text>
-              <path d="M58 98 L90 98 C98 98, 102 80, 110 80 C118 80, 122 98, 134 98 L198 98" fill="none" stroke="#557F22" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="24" y="96" font-size="10" class="svg-label-muted">Cell B</text>
+              <path d="M58 98 L90 98 C98 98, 102 80, 110 80 C118 80, 122 98, 134 98 L198 98" fill="none" class="svg-stroke-brand" stroke-width="2" stroke-linecap="round"/>
 
-              <text x="24" y="128" font-family="Mulish, sans-serif" font-size="10" font-weight="700" fill="#4F5B70">Cell C</text>
-              <path d="M58 130 L90 130 C98 130, 102 112, 110 112 C118 112, 122 130, 134 130 L198 130" fill="none" stroke="#B84D2B" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="24" y="128" font-size="10" class="svg-label-muted">Cell C</text>
+              <path d="M58 130 L90 130 C98 130, 102 112, 110 112 C118 112, 122 130, 134 130 L198 130" fill="none" class="svg-stroke-error" stroke-width="2" stroke-linecap="round"/>
 
               <!-- Arrow between panels -->
-              <line x1="224" y1="84" x2="262" y2="84" stroke="#22293F" stroke-width="2" stroke-linecap="round"/>
-              <polyline points="254,77 262,84 254,91" fill="none" stroke="#22293F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="243" y="70" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9.5" font-weight="800" fill="#1F6198">500×</text>
-              <text x="243" y="106" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9" font-weight="700" fill="#4F5B70">wrap</text>
+              <line x1="224" y1="84" x2="262" y2="84" class="svg-stroke-ink" stroke-width="1.8" stroke-linecap="round"/>
+              <polyline points="254,77 262,84 254,91" fill="none" class="svg-stroke-ink" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="243" y="70" text-anchor="middle" font-size="9.5" class="svg-label-brand">500×</text>
+              <text x="243" y="106" text-anchor="middle" font-size="9" class="svg-label-muted">wrap</text>
 
               <!-- Right: Circularly shifted -->
-              <rect x="272" y="10" width="220" height="148" rx="14" fill="#FFFFFF" stroke="#BCD9F1" stroke-width="1.5"/>
-              <text x="288" y="31" font-family="Mulish, sans-serif" font-size="10.5" font-weight="800" fill="#1F6198">N1 CIRCULAR SHIFT (NULL)</text>
+              <rect x="272" y="10" width="220" height="148" rx="8" class="svg-panel-brand" stroke-width="1.2"/>
+              <text x="288" y="31" font-size="10" class="svg-label-brand">N1 CIRCULAR SHIFT (NULL)</text>
 
-              <text x="288" y="64" font-family="Mulish, sans-serif" font-size="10" font-weight="700" fill="#1F6198">+Δ1</text>
-              <path d="M320 66 L392 66 C400 66, 404 48, 412 48 C420 48, 424 66, 436 66 L476 66" fill="none" stroke="#1F6198" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="288" y="64" font-size="10" class="svg-label-blue">+Δ1</text>
+              <path d="M320 66 L392 66 C400 66, 404 48, 412 48 C420 48, 424 66, 436 66 L476 66" fill="none" class="svg-stroke-blue" stroke-width="2" stroke-linecap="round"/>
 
-              <text x="288" y="96" font-family="Mulish, sans-serif" font-size="10" font-weight="700" fill="#44681B">+Δ2</text>
-              <path d="M320 98 L334 98 C342 98, 346 80, 354 80 C362 80, 366 98, 378 98 L476 98" fill="none" stroke="#557F22" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="288" y="96" font-size="10" class="svg-label-brand">+Δ2</text>
+              <path d="M320 98 L334 98 C342 98, 346 80, 354 80 C362 80, 366 98, 378 98 L476 98" fill="none" class="svg-stroke-brand" stroke-width="2" stroke-linecap="round"/>
 
-              <text x="288" y="128" font-family="Mulish, sans-serif" font-size="10" font-weight="700" fill="#702E19">+Δ3</text>
-              <path d="M320 130 L424 130 C432 130, 436 112, 444 112 C452 112, 456 130, 468 130 L476 130" fill="none" stroke="#B84D2B" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="288" y="128" font-size="10" class="svg-label-error">+Δ3</text>
+              <path d="M320 130 L424 130 C432 130, 436 112, 444 112 C452 112, 456 130, 468 130 L476 130" fill="none" class="svg-stroke-error" stroke-width="2" stroke-linecap="round"/>
 
-              <text x="382" y="148" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9.5" font-weight="700" fill="#4F5B70">Same slow glow · synchrony broken</text>
+              <text x="382" y="148" text-anchor="middle" font-size="9.5" class="svg-label-muted">Same slow glow · synchrony broken</text>
 
-              <text x="250" y="176" text-anchor="middle" font-family="Mulish, sans-serif" font-size="10.5" font-weight="700" fill="#22293F">Seed 0 · 500 shuffles per split · p = (1 + count) / 501 (floor 0.002)</text>
+              <text x="250" y="176" text-anchor="middle" font-size="10" class="svg-label">Seed 0 · 500 shuffles per split · p = (1 + count) / 501 (floor 0.002)</text>
             </svg>
           </div>
         </div>
@@ -3143,7 +765,7 @@
           <div class="pipe-step">
             <div class="pipe-step-top">
               <span class="pipe-step-num">1</span>
-              <span class="pipe-step-arrow" aria-hidden="true">→</span>
+              <span class="pipe-step-arrow" aria-hidden="true">›</span>
             </div>
             <h4>Import &amp; Select</h4>
             <p>Load raw OASIS deconvolution (<span class="mono">spike</span>, 7.65 Hz) and NREM labels. Lock the top 300 active cells across both TASK bouts.</p>
@@ -3151,7 +773,7 @@
           <div class="pipe-step">
             <div class="pipe-step-top">
               <span class="pipe-step-num">2</span>
-              <span class="pipe-step-arrow" aria-hidden="true">→</span>
+              <span class="pipe-step-arrow" aria-hidden="true">›</span>
             </div>
             <h4>Eligibility Check</h4>
             <p>Verify cell counts, ≥300 NREM frames, and ≥5 TASK frames/cell for PCA/ICA. Failures are <em>ineligible</em>, never "no".</p>
@@ -3159,15 +781,15 @@
           <div class="pipe-step">
             <div class="pipe-step-top">
               <span class="pipe-step-num">3</span>
-              <span class="pipe-step-arrow" aria-hidden="true">→</span>
+              <span class="pipe-step-arrow" aria-hidden="true">›</span>
             </div>
-            <h4>Run M1 - M4</h4>
+            <h4>Run M1–M4</h4>
             <p>Compute each method's single locked score and unit (POST − PRE) on identical splits with seeded streams.</p>
           </div>
           <div class="pipe-step">
             <div class="pipe-step-top">
               <span class="pipe-step-num">4</span>
-              <span class="pipe-step-arrow" aria-hidden="true">→</span>
+              <span class="pipe-step-arrow" aria-hidden="true">›</span>
             </div>
             <h4>Test vs. N1 Null</h4>
             <p>Run 500 circular shifts per method and split; report supplementary 20 s block-swap p-values alongside N1.</p>
@@ -3183,7 +805,7 @@
         </div>
 
         <!-- 4 method cards with visual glyphs -->
-        <div class="split-2-even" style="margin-bottom: 2.5rem;">
+        <div class="split-2-even methods-grid">
           <article class="method-card">
             <div class="method-card-head">
               <span class="method-id">M1 · Cell-Pair Correlation</span>
@@ -3191,19 +813,19 @@
             </div>
             <div class="method-visual-row">
               <div class="method-glyph" aria-hidden="true">
-                <svg viewBox="0 0 56 56" width="52" height="52">
-                  <rect x="6" y="6" width="12" height="12" rx="2" fill="#1F6198"/>
-                  <rect x="22" y="6" width="12" height="12" rx="2" fill="#A8C4E8"/>
-                  <rect x="38" y="6" width="12" height="12" rx="2" fill="#DCEBF8"/>
-                  <rect x="22" y="22" width="12" height="12" rx="2" fill="#1F6198"/>
-                  <rect x="38" y="22" width="12" height="12" rx="2" fill="#557F22"/>
-                  <rect x="38" y="38" width="12" height="12" rx="2" fill="#1F6198"/>
-                  <line x1="6" y1="50" x2="34" y2="50" stroke="#DADDE4" stroke-width="2" stroke-dasharray="3 3"/>
+                <svg viewBox="0 0 56 56" width="48" height="48">
+                  <rect x="6" y="6" width="12" height="12" rx="2" class="svg-fill-blue"/>
+                  <rect x="22" y="6" width="12" height="12" rx="2" class="svg-bar-blue-soft"/>
+                  <rect x="38" y="6" width="12" height="12" rx="2" class="svg-fill-muted"/>
+                  <rect x="22" y="22" width="12" height="12" rx="2" class="svg-fill-blue"/>
+                  <rect x="38" y="22" width="12" height="12" rx="2" class="svg-fill-brand"/>
+                  <rect x="38" y="38" width="12" height="12" rx="2" class="svg-fill-blue"/>
+                  <line x1="6" y1="50" x2="34" y2="50" class="svg-gridline" stroke-width="2" stroke-dasharray="3 3"/>
                 </svg>
               </div>
               <div>
-                <h3 style="margin-bottom:0.25rem;">Do task cell-pair correlations match POST more than PRE?</h3>
-                <p style="font-size:0.9rem;">Compares upper-triangle cell-pair correlation matrices across PRE, TASK, and POST.</p>
+                <h3>Do task cell-pair correlations match POST more than PRE?</h3>
+                <p>Compares upper-triangle cell-pair correlation matrices across PRE, TASK, and POST.</p>
               </div>
             </div>
             <div class="method-formula">D1 = r(C_TASK, C_POST) − r(C_TASK, C_PRE)</div>
@@ -3214,20 +836,20 @@
 
           <article class="method-card">
             <div class="method-card-head">
-              <span class="method-id">M2 · Explained Variance (EV / REV)</span>
-              <span class="badge-pill badge-orange">Disqualified · Failed Control</span>
+              <span class="method-id">M2 · Explained Variance (EV/REV)</span>
+              <span class="badge-pill badge-orange">Failed Control</span>
             </div>
             <div class="method-visual-row">
               <div class="method-glyph" aria-hidden="true">
-                <svg viewBox="0 0 56 56" width="52" height="52">
-                  <circle cx="22" cy="28" r="15" fill="#A8C4E8" fill-opacity="0.55" stroke="#1F6198" stroke-width="1.8"/>
-                  <circle cx="34" cy="28" r="15" fill="#FCD97A" fill-opacity="0.6" stroke="#B84D2B" stroke-width="1.8"/>
-                  <circle cx="28" cy="18" r="10" fill="#A7D4BD" fill-opacity="0.55" stroke="#557F22" stroke-width="1.6"/>
+                <svg viewBox="0 0 56 56" width="48" height="48">
+                  <circle cx="22" cy="28" r="15" class="svg-bar-blue-soft svg-stroke-blue" stroke-width="1.6"/>
+                  <circle cx="34" cy="28" r="15" class="svg-glow-amber svg-stroke-error" stroke-width="1.6"/>
+                  <circle cx="28" cy="18" r="10" class="svg-bar-brand-soft svg-stroke-brand" stroke-width="1.5"/>
                 </svg>
               </div>
               <div>
-                <h3 style="margin-bottom:0.25rem;">Does POST explain TASK variance beyond PRE?</h3>
-                <p style="font-size:0.9rem;">Computes squared partial correlation EV (controlling for PRE) minus reversed REV.</p>
+                <h3>Does POST explain TASK variance beyond PRE?</h3>
+                <p>Computes squared partial correlation EV (controlling for PRE) minus reversed REV.</p>
               </div>
             </div>
             <div class="method-formula">D2 = EV − REV &nbsp;(requires ≥2 independent sessions)</div>
@@ -3243,17 +865,17 @@
             </div>
             <div class="method-visual-row">
               <div class="method-glyph" aria-hidden="true">
-                <svg viewBox="0 0 56 56" width="52" height="52">
-                  <rect x="7" y="12" width="8" height="36" rx="2" fill="#1F6198"/>
-                  <rect x="19" y="20" width="8" height="28" rx="2" fill="#3B87C0"/>
-                  <rect x="31" y="34" width="8" height="14" rx="2" fill="#DADDE4"/>
-                  <rect x="43" y="40" width="8" height="8" rx="2" fill="#DADDE4"/>
-                  <line x1="4" y1="29" x2="52" y2="29" stroke="#557F22" stroke-width="2" stroke-dasharray="3 2"/>
+                <svg viewBox="0 0 56 56" width="48" height="48">
+                  <rect x="7" y="12" width="8" height="36" rx="2" class="svg-fill-blue"/>
+                  <rect x="19" y="20" width="8" height="28" rx="2" class="svg-bar-blue-soft"/>
+                  <rect x="31" y="34" width="8" height="14" rx="2" class="svg-fill-muted"/>
+                  <rect x="43" y="40" width="8" height="8" rx="2" class="svg-fill-muted"/>
+                  <line x1="4" y1="29" x2="52" y2="29" class="svg-stroke-brand" stroke-width="2" stroke-dasharray="3 2"/>
                 </svg>
               </div>
               <div>
-                <h3 style="margin-bottom:0.25rem;">Do TASK principal-component chords sound louder in POST?</h3>
-                <p style="font-size:0.9rem;">Extracts TASK components above the 95th-percentile N1 bound, then projects sleep onto them.</p>
+                <h3>Do TASK principal-component chords sound louder in POST?</h3>
+                <p>Extracts TASK components above the 95th-percentile N1 bound, then projects sleep onto them.</p>
               </div>
             </div>
             <div class="method-formula">D3 = mean_k [ mean_t R_k(POST) − mean_t R_k(PRE) ]</div>
@@ -3264,20 +886,20 @@
 
           <article class="method-card">
             <div class="method-card-head">
-              <span class="method-id">M4 · ICA Reactivation Strength</span>
-              <span class="badge-pill badge-orange">Disqualified · Failed T-M4-1</span>
+              <span class="method-id">M4 · ICA Reactivation</span>
+              <span class="badge-pill badge-orange">Failed T-M4-1</span>
             </div>
             <div class="method-visual-row">
               <div class="method-glyph" aria-hidden="true">
-                <svg viewBox="0 0 56 56" width="52" height="52">
-                  <circle cx="20" cy="22" r="11" fill="#F3A594" fill-opacity="0.55" stroke="#B84D2B" stroke-width="1.7"/>
-                  <circle cx="34" cy="32" r="11" fill="#A8C4E8" fill-opacity="0.6" stroke="#1F6198" stroke-width="1.7"/>
-                  <line x1="10" y1="44" x2="46" y2="12" stroke="#22293F" stroke-width="1.6" stroke-dasharray="3 2"/>
+                <svg viewBox="0 0 56 56" width="48" height="48">
+                  <circle cx="20" cy="22" r="11" class="svg-glow-error svg-stroke-error" stroke-width="1.6"/>
+                  <circle cx="34" cy="32" r="11" class="svg-bar-blue-soft svg-stroke-blue" stroke-width="1.6"/>
+                  <line x1="10" y1="44" x2="46" y2="12" class="svg-stroke-ink" stroke-width="1.5" stroke-dasharray="3 2"/>
                 </svg>
               </div>
               <div>
-                <h3 style="margin-bottom:0.25rem;">Can ICA unmix overlapping assemblies before scoring?</h3>
-                <p style="font-size:0.9rem;">Applies FastICA inside the significant PCA subspace (≥2 components) to separate overlapping groups.</p>
+                <h3>Can ICA unmix overlapping assemblies before scoring?</h3>
+                <p>Applies FastICA inside the significant PCA subspace (≥2 components) to separate overlapping groups.</p>
               </div>
             </div>
             <div class="method-formula">D4 = mean_k [ mean_t R_k^ICA(POST) − mean_t R_k^ICA(PRE) ]</div>
@@ -3306,7 +928,7 @@
     <section id="referee" class="section-tight">
       <div class="container">
         <div class="band-yellow band-boxed">
-          <div class="split-loop">
+          <div class="split-loop rail-tick-anchor">
             <div>
               <figure class="figure-card figure-card-soft">
                 <button type="button" class="figure-trigger" data-lightbox data-title="Figure 3 - The Locked Research Loop" data-caption="Hand-drawn protocol from research/research-loop.png: lock the question, answer key, and planted-truth referee before any real-data result, then run READ -> PREDICT -> RUN -> JUDGE -> RECORD in an append-only notebook where failures stay failures.">
@@ -3321,8 +943,8 @@
             </div>
 
             <div>
-              <span class="eyebrow" style="color: var(--yellow-700);">03 · What Makes It Trustworthy</span>
-              <h2>Why this toolbox knows when not to trust itself</h2>
+              <span class="eyebrow">03 · What Makes It Trustworthy</span>
+              <h2>Why this toolbox knows when not to trust itself.<span class="h2-muted">Locked keys, planted controls, and no erased failures.</span></h2>
               <p>
                 Most hackathon pipelines tune parameters until a plot looks significant. Shift Happens locked the question, thresholds, and referee tests before computing any real-data score - and preserved every failure as evidence.
               </p>
@@ -3393,11 +1015,11 @@
         </div>
 
         <!-- Interactive Pill-Tab Explorer for Synthetic Controls -->
-        <div style="margin-top: clamp(2.5rem, 5vw, 4rem);">
-          <div class="measure-center" style="text-align: center; margin-bottom: 1.5rem;">
+        <div class="referee-explorer">
+          <div class="referee-explorer-head">
             <span class="eyebrow">Synthetic Referee Diagnostics</span>
             <h3>Inspect the planted-truth controls</h3>
-            <p class="muted" style="font-size:0.95rem;">
+            <p>
               Switch tabs to examine how the synthetic controls test true-positive power, negative-control false alarms, reactivation traces <span class="mono">R(t)</span>, and the N1 null distribution.
             </p>
           </div>
@@ -3462,16 +1084,16 @@
     <!-- Section 4: Real-Data Results -->
     <section id="results" class="section">
       <div class="container">
-        <div class="measure" style="margin-bottom: 2rem;">
+        <div class="section-intro rail-tick-anchor">
           <span class="eyebrow">04 · Real-Data Results</span>
-          <h2>Positive control passes cleanly; RIKEN mouse05 yields "not enough evidence"</h2>
+          <h2>Positive control passes cleanly; <span class="h2-muted">RIKEN mouse05 yields "not enough evidence"</span></h2>
           <p>
             A negative finding on calcium data only means something if the same toolbox can say "yes" on real neural recordings with established reactivation. The exact same methods ran on two datasets with strictly separate roles: <strong>DANDI:000044</strong> (8 rat CA1 electrophysiology sessions, positive control only) and <strong>RIKEN CBS <span class="mono">mouse05</span></strong> (public two-photon mouse cortex calcium session, primary question).
           </p>
         </div>
 
         <!-- Headline Figure 4: DANDI vs RIKEN side-by-side -->
-        <figure class="figure-card" style="margin-bottom: 2.5rem;">
+        <figure class="figure-card figure-card-hero">
           <button type="button" class="figure-trigger" data-lightbox data-title="Figure 4 - DANDI:000044 Positive Control vs. RIKEN mouse05 Calcium" data-caption="Left: 8 DANDI:000044 rat CA1 electrophysiology sessions (positive control only) - M3 PCA and M4 ICA are positive and significant (p_N1 = 0.002, 500 shuffles) in 8/8 sessions. Right: RIKEN mouse05 calcium data - Split A is negative and non-significant (p = 1.0), Split B is ineligible for M3 and M4 (651 TASK frames < 1,500).">
             <img src="assets/positive_control_vs_riken.png" width="1800" height="720" loading="eager" alt="Side-by-side bar chart showing 8 DANDI:000044 rat CA1 sessions all positive and marked significant with asterisks for M3 and M4, contrasted with RIKEN mouse05 Split A strongly negative (p=1) and Split B marked ineligible.">
             <span class="figure-zoom-hint">Click to enlarge</span>
@@ -3501,10 +1123,10 @@
           <div class="tab-panel" role="tabpanel" id="panel-res-riken" aria-labelledby="tab-res-riken">
             <div class="verdict-box">
               <div class="verdict-box-head">
-                <h3 style="margin:0;">Locked Verdict on RIKEN <span class="mono">mouse05</span>: Not enough evidence</h3>
+                <h3>Locked Verdict on RIKEN <span class="mono">mouse05</span>: Not enough evidence</h3>
                 <span class="badge-pill badge-blue">How likely: 0/2 (Split A) · 0/1 (Split B)</span>
               </div>
-              <p style="font-size:0.94rem;">
+              <p>
                 One session (6,920 cortical cells at 7.65 Hz; top 300 active cells selected across both wake bouts), split inside two discontinuous 9,500-frame segments. Under the locked rule in <span class="mono">PROBLEM.md</span>, at least <strong>two counted methods</strong> must be eligible and pass their synthetic controls across both splits. Only <strong>M1</strong> qualifies in both splits (M3 is eligible in Split A only; M2 and M4 failed their controls), and no counted method says "yes".
               </p>
             </div>
@@ -3529,7 +1151,7 @@
                 <div>
                   <div class="split-block-head">
                     <strong>Split A (Segment 1 · 4,124 scored frames)</strong>
-                    <span class="badge-pill badge-blue" style="padding:0.15rem 0.6rem;">M1 &amp; M3 eligible</span>
+                    <span class="badge-pill badge-blue">M1 &amp; M3 eligible</span>
                   </div>
                   <div class="seg-bar" role="img" aria-label="Split A proportions: PRE 1300 frames, TASK 1825 frames, POST 999 frames">
                     <div class="seg-pre" style="flex:1300;">PRE 1,300</div>
@@ -3541,10 +1163,10 @@
                   </div>
                 </div>
 
-                <div style="border-top:1px solid var(--input);padding-top:1rem;">
+                <div class="split-block-sep">
                   <div class="split-block-head">
                     <strong>Split B (Segment 2 · 5,977 frames)</strong>
-                    <span class="badge-pill badge-orange" style="padding:0.15rem 0.6rem;">TASK 651 &lt; 1,500 min</span>
+                    <span class="badge-pill badge-orange">TASK 651 &lt; 1,500 min</span>
                   </div>
                   <div class="seg-bar" role="img" aria-label="Split B proportions: PRE 2657 frames, TASK 651 frames (short), POST 2669 frames">
                     <div class="seg-pre" style="flex:2657;">PRE 2,657 (347 s)</div>
@@ -3556,13 +1178,13 @@
                   </div>
                 </div>
 
-                <div style="border-top:1px solid var(--input);padding-top:0.75rem;font-size:0.82rem;color:var(--muted-foreground);">
+                <div class="split-diagram-foot">
                   Source: <span class="mono">results/loader/frame_counts.json</span> &amp; <span class="mono">results/real/M*_split*.json</span> (500 N1 shuffles, <span class="mono">seed = 0</span>).
                 </div>
               </div>
             </div>
 
-            <div class="table-wrap" style="margin-top: 1.5rem;">
+            <div class="table-wrap">
               <table class="research-table">
                 <thead>
                   <tr>
@@ -3643,7 +1265,7 @@
               </div>
             </div>
 
-            <p style="font-size:0.94rem;">
+            <p class="tab-lead">
               Pre-committed pass line (<span class="mono">JOURNAL.md</span> PREDICT entries): "yes" in at least <strong>6/8</strong> sessions. All four methods pass (block-swap <span class="mono">p = 0.002</span> in 16/16 M3 &amp; M4 runs). Notably, in <span class="mono">Cicero_09172014</span>, M1 and M2 say "no" while M3 and M4 say "yes" - directly illustrating Tingley &amp; Peyrache's warning that methods disagree on the same recording.
             </p>
 
@@ -3761,61 +1383,61 @@
 
               <div>
                 <h3>Loop 4 · Bin-Size Robustness (50 / 100 / 200 ms)</h3>
-                <p style="font-size:0.93rem;">
+                <p class="tab-lead">
                   Testing Tingley &amp; Peyrache's second §3b-v gap on the 3 largest DANDI sessions (200 N1 shuffles, seed 0): M3 stays significant in <strong>9/9</strong> runs (all <span class="mono">p_N1 = 0.005</span>), verified <strong>robust</strong>.
                 </p>
 
                 <!-- Real-data SVG plot of Loop 4 bin-size scores from results/real/dandi_binsize.json -->
-                <div class="diagram-card-white" style="margin-bottom:1rem;">
-                  <svg viewBox="0 0 460 184" role="img" aria-labelledby="binsize-title binsize-desc" style="width:100%;height:auto;">
+                <div class="diagram-card-white">
+                  <svg viewBox="0 0 460 184" role="img" aria-labelledby="binsize-title binsize-desc">
                     <title id="binsize-title">Loop 4 M3 reactivation score D3 across 50, 100, and 200 ms bins</title>
                     <desc id="binsize-desc">Line chart of exact D3 scores from results/real/dandi_binsize.json. Achilles_10252013 rises from +0.102 at 50 ms to +0.139 at 100 ms to +0.181 at 200 ms. Achilles_11012013 rises from +0.118 to +0.144 to +0.170. Cicero_09102014 stays steady at +0.025, +0.028, and +0.029. All nine runs have p_N1 = 0.005.</desc>
 
                     <!-- Grid lines (Y range 0.00 to 0.20 => y=144 down to y=24, scale 600 px/unit) -->
-                    <line x1="56" y1="144" x2="356" y2="144" stroke="#22293F" stroke-width="1.3"/>
-                    <line x1="56" y1="114" x2="356" y2="114" stroke="#ECEEF2" stroke-width="1"/>
-                    <line x1="56" y1="84" x2="356" y2="84" stroke="#ECEEF2" stroke-width="1"/>
-                    <line x1="56" y1="54" x2="356" y2="54" stroke="#ECEEF2" stroke-width="1"/>
-                    <line x1="56" y1="24" x2="356" y2="24" stroke="#ECEEF2" stroke-width="1"/>
+                    <line x1="56" y1="144" x2="356" y2="144" class="svg-axis" stroke-width="1.2"/>
+                    <line x1="56" y1="114" x2="356" y2="114" class="svg-gridline" stroke-width="1"/>
+                    <line x1="56" y1="84" x2="356" y2="84" class="svg-gridline" stroke-width="1"/>
+                    <line x1="56" y1="54" x2="356" y2="54" class="svg-gridline" stroke-width="1"/>
+                    <line x1="56" y1="24" x2="356" y2="24" class="svg-gridline" stroke-width="1"/>
 
                     <!-- Y labels -->
-                    <text x="48" y="148" text-anchor="end" font-family="Mulish, sans-serif" font-size="10" fill="#4F5B70">0.00</text>
-                    <text x="48" y="118" text-anchor="end" font-family="Mulish, sans-serif" font-size="10" fill="#4F5B70">0.05</text>
-                    <text x="48" y="88" text-anchor="end" font-family="Mulish, sans-serif" font-size="10" fill="#4F5B70">0.10</text>
-                    <text x="48" y="58" text-anchor="end" font-family="Mulish, sans-serif" font-size="10" fill="#4F5B70">0.15</text>
-                    <text x="48" y="28" text-anchor="end" font-family="Mulish, sans-serif" font-size="10" fill="#4F5B70">0.20</text>
+                    <text x="48" y="148" text-anchor="end" font-size="10" class="svg-label-muted">0.00</text>
+                    <text x="48" y="118" text-anchor="end" font-size="10" class="svg-label-muted">0.05</text>
+                    <text x="48" y="88" text-anchor="end" font-size="10" class="svg-label-muted">0.10</text>
+                    <text x="48" y="58" text-anchor="end" font-size="10" class="svg-label-muted">0.15</text>
+                    <text x="48" y="28" text-anchor="end" font-size="10" class="svg-label-muted">0.20</text>
 
                     <!-- X labels (50 ms at x=96, 100 ms at x=206, 200 ms at x=316) -->
-                    <text x="96" y="164" text-anchor="middle" font-family="Mulish, sans-serif" font-size="11" font-weight="700" fill="#22293F">50 ms</text>
-                    <text x="206" y="164" text-anchor="middle" font-family="Mulish, sans-serif" font-size="11" font-weight="700" fill="#22293F">100 ms</text>
-                    <text x="316" y="164" text-anchor="middle" font-family="Mulish, sans-serif" font-size="11" font-weight="700" fill="#22293F">200 ms</text>
+                    <text x="96" y="164" text-anchor="middle" font-size="10.5" class="svg-label">50 ms</text>
+                    <text x="206" y="164" text-anchor="middle" font-size="10.5" class="svg-label">100 ms</text>
+                    <text x="316" y="164" text-anchor="middle" font-size="10.5" class="svg-label">200 ms</text>
 
                     <!-- Achilles_10252013: 0.102 (82.8), 0.139 (60.6), 0.181 (35.4) -->
-                    <polyline points="96,82.8 206,60.6 316,35.4" fill="none" stroke="#1F6198" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="96" cy="82.8" r="4.5" fill="#1F6198"/>
-                    <circle cx="206" cy="60.6" r="4.5" fill="#1F6198"/>
-                    <circle cx="316" cy="35.4" r="4.5" fill="#1F6198"/>
-                    <text x="326" y="34" font-family="Mulish, sans-serif" font-size="10" font-weight="800" fill="#1F6198">Achilles 1025 (+0.181)</text>
+                    <polyline points="96,82.8 206,60.6 316,35.4" fill="none" class="svg-stroke-blue" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="96" cy="82.8" r="4" class="svg-fill-blue"/>
+                    <circle cx="206" cy="60.6" r="4" class="svg-fill-blue"/>
+                    <circle cx="316" cy="35.4" r="4" class="svg-fill-blue"/>
+                    <text x="326" y="34" font-size="9.5" class="svg-label-blue">Achilles 1025 (+0.181)</text>
 
                     <!-- Achilles_11012013: 0.118 (73.2), 0.144 (57.6), 0.170 (42.0) -->
-                    <polyline points="96,73.2 206,57.6 316,42.0" fill="none" stroke="#557F22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="96" cy="73.2" r="4.5" fill="#557F22"/>
-                    <circle cx="206" cy="57.6" r="4.5" fill="#557F22"/>
-                    <circle cx="316" cy="42.0" r="4.5" fill="#557F22"/>
-                    <text x="326" y="48" font-family="Mulish, sans-serif" font-size="10" font-weight="800" fill="#345016">Achilles 1101 (+0.170)</text>
+                    <polyline points="96,73.2 206,57.6 316,42.0" fill="none" class="svg-stroke-brand" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="96" cy="73.2" r="4" class="svg-fill-brand"/>
+                    <circle cx="206" cy="57.6" r="4" class="svg-fill-brand"/>
+                    <circle cx="316" cy="42.0" r="4" class="svg-fill-brand"/>
+                    <text x="326" y="48" font-size="9.5" class="svg-label-brand">Achilles 1101 (+0.170)</text>
 
                     <!-- Cicero_09102014: 0.025 (129.0), 0.028 (127.2), 0.029 (126.6) -->
-                    <polyline points="96,129.0 206,127.2 316,126.6" fill="none" stroke="#B84D2B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="96" cy="129.0" r="4.5" fill="#B84D2B"/>
-                    <circle cx="206" cy="127.2" r="4.5" fill="#B84D2B"/>
-                    <circle cx="316" cy="126.6" r="4.5" fill="#B84D2B"/>
-                    <text x="326" y="130" font-family="Mulish, sans-serif" font-size="10" font-weight="800" fill="#702E19">Cicero 0910 (+0.029)</text>
+                    <polyline points="96,129.0 206,127.2 316,126.6" fill="none" class="svg-stroke-amber" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="96" cy="129.0" r="4" class="svg-fill-amber"/>
+                    <circle cx="206" cy="127.2" r="4" class="svg-fill-amber"/>
+                    <circle cx="316" cy="126.6" r="4" class="svg-fill-amber"/>
+                    <text x="326" y="130" font-size="9.5" class="svg-label-amber">Cicero 0910 (+0.029)</text>
 
-                    <text x="206" y="180" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9.5" font-weight="700" fill="#4F5B70">All 9/9 points significant (p_N1 = 0.005) · D3 rises through 200 ms</text>
+                    <text x="206" y="180" text-anchor="middle" font-size="9.5" class="svg-label-muted">All 9/9 points significant (p_N1 = 0.005) · D3 rises through 200 ms</text>
                   </svg>
                 </div>
 
-                <p class="muted" style="font-size:0.89rem;">
+                <p class="tab-note">
                   <strong>Honest miss recorded in <span class="mono">JOURNAL.md</span>:</strong> the secondary prediction that <span class="mono">D3</span> would peak at 50-100 ms did <em>not</em> hold - in both Achilles sessions <span class="mono">D3</span> grew monotonically through 200 ms.
                 </p>
 
@@ -3855,7 +1477,7 @@
                     </tbody>
                   </table>
                 </div>
-                <p class="muted" style="font-size:0.82rem; margin-top:0.75rem;">
+                <p class="table-footnote">
                   Parentheses show significant component count (<span class="mono">n_sig</span>). Source: <span class="mono">results/real/dandi_binsize.json</span>.
                 </p>
               </div>
@@ -3868,9 +1490,9 @@
     <!-- Section 5: Factual Limits (Closed study boundaries - no roadmap or future work) -->
     <section id="limits" class="section-tight">
       <div class="container">
-        <div class="measure" style="margin-bottom: 1.75rem;">
+        <div class="section-intro rail-tick-anchor">
           <span class="eyebrow">05 · Limits</span>
-          <h2>Limits of this study</h2>
+          <h2>Limits of this study.<span class="h2-muted">Where confidence is high — and where it stays deliberately low.</span></h2>
           <p>
             Confidence is high that this pipeline finds no reactivation on RIKEN <span class="mono">mouse05</span> under the locked keys - and deliberately low that this single session generalizes to calcium sleep reactivation overall.
           </p>
@@ -3912,37 +1534,43 @@
       </div>
     </section>
 
-    <!-- Section 6: Soft-Green CTA Band with Live App Screenshots & GitHub Link -->
-    <section class="section">
+    <!-- Section 6: CTA Band with Live App Screenshots & GitHub Link -->
+    <section class="section cta-band-section">
       <div class="container">
         <div class="band-green band-boxed">
           <div class="cta-grid">
-            <div>
-              <span class="eyebrow" style="color: var(--green-700);">06 · Interactive App &amp; Source Code</span>
-              <h2>Inspect the real results - or reproduce them in one command.</h2>
+            <div class="rail-tick-anchor">
+              <span class="eyebrow">06 · Interactive App &amp; Source Code</span>
+              <h2>Inspect the real results.<span class="h2-muted">Or reproduce them in one command.</span></h2>
               <p>
                 The interactive <strong>ReacDetect</strong> web prototype runs directly in your browser over the repository's real RIKEN and DANDI results with zero install. The full Python toolbox, locked answer key, referee suite, and append-only journal live on GitHub.
               </p>
-              <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.35rem;">
+              <div class="cta-actions">
                 <a class="pill-btn pill-btn-primary" href="https://github.com/BatuCani/shift-happens" target="_blank" rel="noopener noreferrer">
-                  GitHub Repository <span class="arrow" aria-hidden="true">→</span>
+                  GitHub Repository <span class="arrow" aria-hidden="true">›</span>
                 </a>
                 <a class="pill-btn pill-btn-outline" href="https://batucani.github.io/shift-happens/app/" target="_blank" rel="noopener noreferrer">
-                  Launch Live App <span class="arrow" aria-hidden="true">→</span>
+                  Launch Live App
                 </a>
-                <a class="pill-btn pill-btn-outline" href="https://github.com/BatuCani/shift-happens#readme" target="_blank" rel="noopener noreferrer">
-                  Project README <span class="arrow" aria-hidden="true">→</span>
+                <a class="hero-tertiary-link" href="https://github.com/BatuCani/shift-happens#readme" target="_blank" rel="noopener noreferrer">
+                  Read README <span class="arrow" aria-hidden="true">›</span>
                 </a>
               </div>
 
-              <div class="code-snippet" aria-label="Reproducibility command"><span class="c-dim"># Byte-identical RIKEN results (~61 s, seed 0)</span>
+              <div class="code-snippet-wrap">
+                <div class="code-snippet-bar">
+                  <span class="code-snippet-lang">bash · reproduce</span>
+                  <button type="button" class="code-copy-btn" data-copy-target="repro-code" aria-label="Copy reproducibility command">Copy</button>
+                </div>
+                <div class="code-snippet" id="repro-code" aria-label="Reproducibility command"><span class="c-dim"># Byte-identical RIKEN results (~61 s, seed 0)</span>
 git clone https://github.com/BatuCani/shift-happens
 uv run --python 3.12 python run.py \
   --data mouse_data/sleep_data.mat --seed 0</div>
+              </div>
             </div>
 
             <div>
-              <div class="tabs-bar" role="tablist" aria-label="Interactive app screenshots" style="margin-bottom:0.9rem;">
+              <div class="tabs-bar tabs-bar-compact" role="tablist" aria-label="Interactive app screenshots">
                 <button type="button" class="tab-pill" role="tab" id="tab-app-riken" aria-selected="true" aria-controls="panel-app-riken">
                   RIKEN Verdict
                 </button>
@@ -3987,20 +1615,41 @@ uv run --python 3.12 python run.py \
     </section>
   </main>
 
-  <!-- Calm Cream Footer (no logo) -->
+  <!-- Architectural Footer with Outer Halftone Dot-Matrix Gutters & 3-Way Theme Switcher -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-col">
-          <h3>Shift Happens · ReacDetect</h3>
-          <p class="muted" style="max-width:34ch;">
+        <div class="footer-col footer-brand-col">
+          <a class="footer-brand-lockup" href="#top">
+            <svg class="site-mark" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+              <path d="M2.25 11.75L5.75 7.25L9.5 11.25L13.5 5.25L15.75 7.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="5.75" cy="7.25" r="1.75" fill="currentColor" />
+              <circle cx="9.5" cy="11.25" r="1.5" fill="currentColor" opacity="0.65" />
+              <circle cx="13.5" cy="5.25" r="1.75" fill="currentColor" />
+            </svg>
+            <span>Shift Happens</span>
+            <span class="site-title-sub">ReacDetect</span>
+          </a>
+          <p class="footer-desc">
             A two-photon calcium sleep-reactivation toolbox that tests methods before letting them vote. 1st place, Claude Impact Lab Berlin 2026 (2026-11-07).
           </p>
-          <p style="margin-top:0.85rem;">
-            <a class="pill-btn pill-btn-outline pill-btn-sm" href="https://github.com/BatuCani/shift-happens" target="_blank" rel="noopener noreferrer">
-              github.com/BatuCani/shift-happens <span class="arrow" aria-hidden="true">→</span>
-            </a>
-          </p>
+          <div class="footer-status-badge" aria-label="Audit status">
+            <span class="live-dot live-dot-pulse" aria-hidden="true"></span>
+            <span>All 4 methods audited · Seed 0</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="#plain-guide">Simple Guide</a></li>
+            <li><a href="#neurons">Neurons</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#pipeline">Methods</a></li>
+            <li><a href="#referee">Referee</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#limits">Limits</a></li>
+          </ul>
         </div>
 
         <div class="footer-col">
@@ -4025,8 +1674,35 @@ uv run --python 3.12 python run.py \
       </div>
 
       <div class="footer-bottom">
-        <span>Code: Apache License 2.0 · Documentation &amp; Results: CC BY 4.0</span>
-        <span>All figures and numbers sourced directly from <a href="https://github.com/BatuCani/shift-happens" target="_blank" rel="noopener noreferrer">BatuCani/shift-happens</a>.</span>
+        <div class="theme-switcher" role="radiogroup" aria-label="Color theme">
+          <button type="button" class="theme-btn" role="radio" data-theme-value="light" aria-checked="false" aria-label="Light theme" title="Light theme" tabindex="-1">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="8" cy="8" r="2.75" />
+              <path d="M8 1.5V2.75M8 13.25V14.5M1.5 8H2.75M13.25 8H14.5M3.4 3.4L4.3 4.3M11.7 11.7L12.6 12.6M12.6 3.4L11.7 4.3M4.3 11.7L3.4 12.6" />
+            </svg>
+          </button>
+          <button type="button" class="theme-btn" role="radio" data-theme-value="dark" aria-checked="true" aria-label="Dark theme" title="Dark theme" tabindex="0">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M13.25 9.85A5.5 5.5 0 0 1 6.15 2.75A5.5 5.5 0 1 0 13.25 9.85Z" />
+            </svg>
+          </button>
+          <button type="button" class="theme-btn" role="radio" data-theme-value="system" aria-checked="false" aria-label="System theme" title="System theme" tabindex="-1">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="2" y="2.75" width="12" height="8.25" rx="1.25" />
+              <path d="M5.5 13.5H10.5M8 11V13.5" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="footer-bottom-meta">
+          <span class="footer-license">Code: Apache License 2.0 · Documentation &amp; Results: CC BY 4.0</span>
+          <a class="footer-source-link" href="https://github.com/BatuCani/shift-happens" target="_blank" rel="noopener noreferrer" aria-label="BatuCani/shift-happens on GitHub">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M10 1.667a8.333 8.333 0 0 0-2.634 16.24c.417.076.57-.181.57-.402 0-.198-.008-.724-.012-1.42-2.317.503-2.806-1.117-2.806-1.117-.379-.962-.925-1.219-.925-1.219-.756-.517.057-.506.057-.506.836.059 1.276.858 1.276.858.743 1.273 1.95.905 2.425.692.075-.538.29-.905.529-1.113-1.85-.21-3.794-.925-3.794-4.117 0-.91.325-1.653.858-2.236-.086-.21-.372-1.058.081-2.205 0 0 .7-.224 2.292.854a7.99 7.99 0 0 1 4.172 0c1.592-1.078 2.291-.854 2.291-.854.454 1.147.168 1.995.082 2.205.534.583.857 1.326.857 2.236 0 3.2-1.947 3.904-3.802 4.11.3.258.566.766.566 1.544 0 1.114-.01 2.013-.01 2.287 0 .223.15.483.574.401A8.334 8.334 0 0 0 10 1.667Z" />
+            </svg>
+            <span>github.com/BatuCani/shift-happens</span>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
@@ -4100,6 +1776,148 @@ uv run --python 3.12 python run.py \
         });
       }
 
+      // Code snippet copy-to-clipboard button
+      document.querySelectorAll('.code-copy-btn[data-copy-target]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (!target) return;
+          var raw = target.textContent.replace(/^#[^\n]*\n/, '').trim();
+          var markCopied = function () {
+            btn.setAttribute('data-copied', 'true');
+            btn.textContent = 'Copied';
+            window.clearTimeout(btn._copyTimer);
+            btn._copyTimer = window.setTimeout(function () {
+              btn.removeAttribute('data-copied');
+              btn.textContent = 'Copy';
+            }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(raw).then(markCopied).catch(function () {});
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = raw;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); markCopied(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+
+      // =========================================================================
+      // 0a. 3-Way Light / Dark / System Theme Switcher
+      // =========================================================================
+      function initThemeSwitcher() {
+        var buttons = Array.prototype.slice.call(document.querySelectorAll('.theme-btn[data-theme-value]'));
+        if (!buttons.length) return;
+        var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+        function readStoredMode() {
+          try {
+            var v = localStorage.getItem('sh-theme');
+            if (v === 'light' || v === 'dark' || v === 'system') return v;
+          } catch (e) {}
+          return document.documentElement.getAttribute('data-theme-mode') || 'dark';
+        }
+
+        function applyTheme(mode, persist, notify) {
+          var prefersDark = !!(mq && mq.matches);
+          var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.classList.toggle('light', !isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+          root.setAttribute('data-theme-mode', mode);
+
+          if (persist) {
+            try { localStorage.setItem('sh-theme', mode); } catch (e) {}
+          }
+
+          buttons.forEach(function (btn) {
+            var active = btn.getAttribute('data-theme-value') === mode;
+            btn.setAttribute('aria-checked', active ? 'true' : 'false');
+            btn.setAttribute('tabindex', active ? '0' : '-1');
+          });
+
+          if (notify) {
+            window.dispatchEvent(new CustomEvent('sh-theme-change', {
+              detail: { mode: mode, isDark: isDark }
+            }));
+          }
+        }
+
+        buttons.forEach(function (btn, idx) {
+          btn.addEventListener('click', function () {
+            applyTheme(btn.getAttribute('data-theme-value'), true, true);
+          });
+          btn.addEventListener('keydown', function (e) {
+            var next = -1;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % buttons.length;
+            else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + buttons.length) % buttons.length;
+            if (next >= 0) {
+              e.preventDefault();
+              buttons[next].focus();
+              applyTheme(buttons[next].getAttribute('data-theme-value'), true, true);
+            }
+          });
+        });
+
+        if (mq) {
+          var onSystemChange = function () {
+            if (readStoredMode() === 'system') applyTheme('system', false, true);
+          };
+          if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+          else if (mq.addListener) mq.addListener(onSystemChange);
+        }
+
+        applyTheme(readStoredMode(), false, false);
+      }
+
+      // =========================================================================
+      // 0b. Mobile Navigation Drawer Toggle
+      // =========================================================================
+      function initMobileNav() {
+        var btn = document.getElementById('mobile-menu-btn');
+        var drawer = document.getElementById('mobile-jump-nav');
+        var header = document.querySelector('.site-header');
+        if (!btn || !drawer) return;
+
+        function setOpen(open) {
+          drawer.classList.toggle('is-open', open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        btn.addEventListener('click', function () {
+          setOpen(!drawer.classList.contains('is-open'));
+        });
+
+        drawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () { setOpen(false); });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+            setOpen(false);
+            btn.focus();
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          if (drawer.classList.contains('is-open') && header && !header.contains(e.target)) {
+            setOpen(false);
+          }
+        });
+
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 1024 && drawer.classList.contains('is-open')) {
+            setOpen(false);
+          }
+        }, { passive: true });
+      }
+
       // =========================================================================
       // 1. Hero cortical network (illustration)
       //    Procedural pyramidal neurons (soma with nucleus, apical trunk with
@@ -4130,20 +1948,55 @@ uv run --python 3.12 python run.py \
         var pulses = [];
         var rafId = 0, lastT = 0, onScreen = true, nextReplay = 4.5, replayClock = 0;
 
-        // Depth layers: ink is pre-mixed toward the cream page so overlapping
-        // arbors read as distance (atmospheric perspective), not as alpha soup.
-        var LAYERS = {
-          far:  { ink: [180, 191, 208], soma: [160, 174, 196], res: 0.5, detail: false, glow: 0.35 },
-          mid:  { ink: [128, 146, 174], soma: [104, 124, 156], res: 1.0, detail: false, glow: 0.7 },
-          near: { ink: [84, 104, 138],  soma: [62, 82, 118],   res: 2.0, detail: true,  glow: 1.0 }
-        };
-        var HUES = {
-          sky:    '64, 132, 204',
-          mint:   '52, 158, 122',
-          gold:   '232, 164, 40',
-          salmon: '222, 112, 88'
-        };
-        var REPLAY_HUE = '244, 178, 46';
+        function getThemePalette() {
+          var isDark = document.documentElement.classList.contains('dark');
+          if (isDark) {
+            return {
+              isDark: true,
+              layers: {
+                far:  { ink: [36, 62, 54],  soma: [44, 80, 68],   res: 0.5, detail: false, glow: 0.42 },
+                mid:  { ink: [52, 94, 80],  soma: [64, 120, 100], res: 1.0, detail: false, glow: 0.72 },
+                near: { ink: [74, 134, 114], soma: [92, 166, 138], res: 2.0, detail: true,  glow: 1.0 }
+              },
+              hues: {
+                sky:    '68, 174, 255',   // #44aeff cyan
+                mint:   '24, 226, 153',   // #18e299 electric mint
+                gold:   '186, 255, 36',   // #baff24 lime
+                salmon: '45, 212, 191'    // cool aqua-mint
+              },
+              replayHue: '24, 226, 153',  // #18e299 mint replay sweep
+              core: '236, 255, 246',
+              somaHighlight: [210, 247, 234],
+              nucleusFill: 'rgba(14, 29, 24, 0.86)',
+              nucleolusFill: 'rgba(210, 247, 234, 0.82)'
+            };
+          }
+          return {
+            isDark: false,
+            layers: {
+              far:  { ink: [194, 206, 202], soma: [176, 192, 187], res: 0.5, detail: false, glow: 0.35 },
+              mid:  { ink: [132, 156, 148], soma: [108, 136, 126], res: 1.0, detail: false, glow: 0.65 },
+              near: { ink: [74, 102, 92],   soma: [54, 84, 74],    res: 2.0, detail: true,  glow: 0.92 }
+            },
+            hues: {
+              sky:    '14, 165, 233',     // #0ea5e9 cyan
+              mint:   '12, 140, 94',      // #0c8c5e emerald
+              gold:   '31, 167, 122',     // #1fa77a vivid emerald
+              salmon: '14, 165, 233'      // #0ea5e9 cyan
+            },
+            replayHue: '12, 140, 94',     // #0c8c5e emerald replay sweep
+            core: '244, 255, 250',
+            somaHighlight: [255, 255, 255],
+            nucleusFill: 'rgba(249, 246, 243, 0.88)',
+            nucleolusFill: null
+          };
+        }
+
+        var palette = getThemePalette();
+        var LAYERS = palette.layers;
+        var HUES = palette.hues;
+        var REPLAY_HUE = palette.replayHue;
+        var CORE = palette.core;
 
         function mulberry32(seed) {
           return function () {
@@ -4171,11 +2024,8 @@ uv run --python 3.12 python run.py \
           sprites[rgb] = c;
           return c;
         }
-        var CORE = '255, 247, 222';
 
         // ---- Morphology -------------------------------------------------------
-        // Heading-persistent random walk: bends gently, wiggles a little, and
-        // relaxes back toward its target direction like a real dendrite.
         function walk(rand, x, y, ang, len, step, wiggle) {
           var pts = [x, y];
           var target = ang;
@@ -4215,7 +2065,7 @@ uv run --python 3.12 python run.py \
 
         function buildNeuron(spec, rand, k) {
           var nrn = {
-            x: spec.x, y: spec.y, layer: spec.layer, hue: HUES[spec.hue],
+            x: spec.x, y: spec.y, layer: spec.layer, hueKey: spec.hue, hue: HUES[spec.hue],
             theta: -Math.PI / 2 + spec.tilt, branches: [],
             r: 8.6 * k * spec.size,
             ca: 0, v: rand() * 0.6, refractory: 0, replay: 0,
@@ -4226,7 +2076,6 @@ uv run --python 3.12 python run.py \
           var sx = nrn.x + Math.cos(th) * nrn.r * 1.7;
           var sy = nrn.y + Math.sin(th) * nrn.r * 1.7;
 
-          // Apical trunk toward the pia, tapering into a branching tuft
           var trunk = addBranch(nrn, null, 0, sx, sy, th, La, 3.0 * k * spec.size, 0.9 * k * spec.size, 'apical', rand, 0.05);
           nrn.trunk = trunk;
           var nPts = trunk.pts.length / 2;
@@ -4244,7 +2093,6 @@ uv run --python 3.12 python run.py \
             dendrite(nrn, trunk, nPts - 1, trunk.pts[(nPts - 1) * 2], trunk.pts[(nPts - 1) * 2 + 1], ta, La * (0.2 + rand() * 0.1), 0.95 * k * spec.size, 2, 'apical', rand);
           }
 
-          // Basal dendrites fan out from the base of the soma
           var basal = 4 + Math.floor(rand() * 3);
           for (var b = 0; b < basal; b++) {
             var frac = basal === 1 ? 0.5 : b / (basal - 1);
@@ -4254,7 +2102,6 @@ uv run --python 3.12 python run.py \
             dendrite(nrn, null, 0, bx, by, ba, La * (0.17 + rand() * 0.12), 1.7 * k * spec.size, 1 + (rand() < 0.55 ? 1 : 0), 'basal', rand);
           }
 
-          // Axon: thin, straight-ish, from the base, with right-angled collaterals
           var aa = th + Math.PI + (rand() - 0.5) * 0.2;
           var axon = addBranch(nrn, null, 0, nrn.x + Math.cos(aa) * nrn.r, nrn.y + Math.sin(aa) * nrn.r, aa, La * (0.95 + rand() * 0.4), 0.85 * k, 0.6 * k, 'axon', rand, 0.035);
           nrn.axon = axon;
@@ -4271,7 +2118,6 @@ uv run --python 3.12 python run.py \
           return nrn;
         }
 
-        // Route from a branch tip back to the soma (inputs) or from the soma out (axon)
         function routeToSoma(br) {
           var pts = [];
           var at = br.pts.length / 2 - 1;
@@ -4311,28 +2157,28 @@ uv run --python 3.12 python run.py \
         }
 
         // ---- Layout -----------------------------------------------------------
-        // Somata sit in the side bands beside the centred copy; apical dendrites
-        // all point up, as in a real cortical column. u = depth into the band
-        // from the page edge, v = height as a fraction of the copy block.
+        // Asymmetric editorial hero framing: subtle background arbors along the
+        // left outer edge, and rich layered cortical arbors across the open right side.
         var LEFT = [
-          { layer: 'near', u: 0.42, v: 0.46, size: 1.0,  hue: 'sky',    tilt: 0.10 },
-          { layer: 'near', u: 0.86, v: 0.98, size: 0.8,  hue: 'mint',   tilt: -0.08 },
-          { layer: 'mid',  u: 0.12, v: 0.84, size: 0.82, hue: 'gold',   tilt: 0.16 },
-          { layer: 'mid',  u: 0.78, v: 0.20, size: 0.7,  hue: 'salmon', tilt: -0.12 },
-          { layer: 'far',  u: 0.05, v: 0.16, size: 0.75, hue: 'sky',    tilt: 0.05 },
-          { layer: 'far',  u: 0.62, v: 0.66, size: 0.66, hue: 'mint',   tilt: -0.2 },
-          { layer: 'far',  u: 1.18, v: 0.42, size: 0.6,  hue: 'sky',    tilt: 0.12 },
-          { layer: 'far',  u: 0.36, v: 1.22, size: 0.7,  hue: 'gold',   tilt: -0.05 }
+          { layer: 'near', u: 0.34, v: 0.48, size: 0.92, hue: 'sky',    tilt: 0.10 },
+          { layer: 'near', u: 0.72, v: 1.02, size: 0.78, hue: 'mint',   tilt: -0.08 },
+          { layer: 'mid',  u: 0.12, v: 0.84, size: 0.80, hue: 'gold',   tilt: 0.16 },
+          { layer: 'mid',  u: 0.68, v: 0.22, size: 0.68, hue: 'salmon', tilt: -0.12 },
+          { layer: 'far',  u: 0.05, v: 0.18, size: 0.74, hue: 'sky',    tilt: 0.05 },
+          { layer: 'far',  u: 0.56, v: 0.68, size: 0.66, hue: 'mint',   tilt: -0.20 },
+          { layer: 'far',  u: 1.05, v: 0.42, size: 0.58, hue: 'sky',    tilt: 0.12 },
+          { layer: 'far',  u: 0.32, v: 1.20, size: 0.68, hue: 'gold',   tilt: -0.05 }
         ];
         var RIGHT = [
-          { layer: 'near', u: 0.5,  v: 0.36, size: 0.95, hue: 'gold',   tilt: -0.12 },
-          { layer: 'near', u: 0.16, v: 0.9,  size: 0.86, hue: 'sky',    tilt: 0.06 },
-          { layer: 'mid',  u: 0.9,  v: 0.74, size: 0.72, hue: 'mint',   tilt: -0.05 },
-          { layer: 'mid',  u: 0.2,  v: 0.12, size: 0.74, hue: 'sky',    tilt: 0.18 },
-          { layer: 'far',  u: 0.7,  v: 0.1,  size: 0.66, hue: 'salmon', tilt: -0.1 },
-          { layer: 'far',  u: 0.04, v: 0.58, size: 0.72, hue: 'mint',   tilt: 0.08 },
-          { layer: 'far',  u: 1.2,  v: 0.94, size: 0.6,  hue: 'sky',    tilt: -0.15 },
-          { layer: 'far',  u: 0.58, v: 1.24, size: 0.68, hue: 'sky',    tilt: 0.1 }
+          { layer: 'near', u: 0.48, v: 0.36, size: 0.98, hue: 'mint',   tilt: -0.10 },
+          { layer: 'near', u: 0.16, v: 0.86, size: 0.88, hue: 'sky',    tilt: 0.06 },
+          { layer: 'near', u: 0.82, v: 0.68, size: 0.84, hue: 'gold',   tilt: -0.06 },
+          { layer: 'mid',  u: 0.64, v: 0.22, size: 0.76, hue: 'mint',   tilt: 0.14 },
+          { layer: 'mid',  u: 0.22, v: 0.16, size: 0.74, hue: 'sky',    tilt: 0.18 },
+          { layer: 'far',  u: 0.74, v: 0.12, size: 0.68, hue: 'salmon', tilt: -0.10 },
+          { layer: 'far',  u: 0.06, v: 0.56, size: 0.72, hue: 'mint',   tilt: 0.08 },
+          { layer: 'far',  u: 1.08, v: 0.92, size: 0.62, hue: 'sky',    tilt: -0.14 },
+          { layer: 'far',  u: 0.46, v: 1.16, size: 0.68, hue: 'gold',   tilt: 0.10 }
         ];
 
         function build() {
@@ -4342,19 +2188,21 @@ uv run --python 3.12 python run.py \
           var copy = heroEl.querySelector('.hero-copy');
           var copyRect = copy ? copy.getBoundingClientRect() : null;
           var copyTop = copyRect ? copyRect.top - rect.top : H * 0.08;
-          var copyH = copyRect ? copyRect.height : H * 0.55;
-          var copyW = copyRect ? copyRect.width : W * 0.6;
+          var copyH = copyRect ? copyRect.height : H * 0.48;
+          var copyLeft = copyRect ? copyRect.left - rect.left : W * 0.14;
+          var copyRight = copyRect ? copyRect.right - rect.left : W * 0.54;
           var narrow = W < 700;
-          var band = narrow ? W * 0.24 : Math.max(W * 0.17, (W - copyW) / 2 + 20);
+          var leftBand = narrow ? W * 0.24 : Math.max(W * 0.14, copyLeft + 24);
+          var rightBand = narrow ? W * 0.26 : Math.max(W * 0.36, W - copyRight + 36);
           var k = Math.max(0.62, Math.min(1.15, W / 1440));
-          var apical = Math.max(150, Math.min(330, copyH * 0.46)) * (narrow ? 0.78 : 1);
+          var apical = Math.max(150, Math.min(310, copyH * 0.56)) * (narrow ? 0.78 : 1);
           var rand = mulberry32(20261126);
 
           neurons = [];
           function place(spec, fromRight) {
-            // Phones: no mid layer, and every soma hugs the edge so arbors frame the copy
-            if (narrow && (spec.layer === 'mid' || spec.u > 0.9)) return;
+            if (narrow && (spec.layer === 'mid' || spec.u > 0.85)) return;
             var u = narrow ? Math.min(spec.u, 0.4) - 0.22 : spec.u;
+            var band = fromRight ? rightBand : leftBand;
             var x = fromRight ? W - u * band : u * band;
             var y = copyTop + spec.v * copyH + (narrow ? -copyH * 0.05 : 0);
             var nrn = buildNeuron({
@@ -4372,7 +2220,6 @@ uv run --python 3.12 python run.py \
             n.inputs = n.branches.filter(function (b) { return b.tip && b.kind !== 'axon'; }).map(routeToSoma);
             n.outputs = n.branches.filter(function (b) { return b.tip && b.kind === 'axon'; }).map(routeFromSoma);
           });
-          // A fixed ensemble that replays in the same order every time
           ensemble = active.slice().sort(function (a, b) { return a.y - b.y; }).filter(function (n, i) { return i % 2 === 0; }).slice(0, 5);
           pulses = [];
 
@@ -4400,8 +2247,7 @@ uv run --python 3.12 python run.py \
           neurons.forEach(function (n) {
             if (n.layer !== name) return;
             var ink = 'rgb(' + L.ink.join(',') + ')';
-            var axonInk = 'rgba(' + L.ink.join(',') + ', 0.75)';
-            // Axon first so dendrites and soma overlap it
+            var axonInk = 'rgba(' + L.ink.join(',') + ', 0.72)';
             n.branches.forEach(function (b) { if (b.kind === 'axon') strokeTapered(ctx, b, axonInk); });
             n.branches.forEach(function (b) { if (b.kind !== 'axon') strokeTapered(ctx, b, ink); });
             if (L.detail) {
@@ -4420,7 +2266,6 @@ uv run --python 3.12 python run.py \
         function strokeTapered(ctx, b, style) {
           var p = b.pts, n = p.length / 2;
           ctx.strokeStyle = style;
-          // Group segments into short runs so the taper is smooth without a draw call per point
           var run = 3;
           for (var i = 0; i < n - 1; i += run) {
             var j = Math.min(n - 1, i + run);
@@ -4473,18 +2318,19 @@ uv run --python 3.12 python run.py \
           ctx.rotate(n.theta);
           somaPath(ctx, n.r);
           var g = ctx.createRadialGradient(-0.1 * n.r, -0.2 * n.r, 0, 0, 0, n.r * 1.8);
-          var hi = L.soma.map(function (c) { return Math.round(c + (255 - c) * 0.35); });
+          var hi = L.soma.map(function (c, idx) {
+            return Math.round(c + (palette.somaHighlight[idx] - c) * 0.34);
+          });
           g.addColorStop(0, 'rgb(' + hi.join(',') + ')');
           g.addColorStop(1, 'rgb(' + L.soma.join(',') + ')');
           ctx.fillStyle = g;
           ctx.fill();
           if (L.detail) {
-            // Pale nucleus with a dark nucleolus, as in a Nissl-stained section
-            ctx.fillStyle = 'rgba(244, 238, 226, 0.78)';
+            ctx.fillStyle = palette.nucleusFill;
             ctx.beginPath();
             ctx.ellipse(-0.08 * n.r, 0, n.r * 0.5, n.r * 0.44, 0, 0, Math.PI * 2);
             ctx.fill();
-            ctx.fillStyle = 'rgb(' + L.soma.join(',') + ')';
+            ctx.fillStyle = palette.nucleolusFill || ('rgb(' + L.soma.join(',') + ')');
             ctx.beginPath();
             ctx.arc(-0.02 * n.r, -0.06 * n.r, n.r * 0.15, 0, Math.PI * 2);
             ctx.fill();
@@ -4545,7 +2391,6 @@ uv run --python 3.12 python run.py \
         function drawFx(time) {
           fctx.setTransform(fxScale, 0, 0, fxScale, 0, 0);
           fctx.clearRect(0, 0, W, H);
-          // Far cells only breathe slowly; they are out of focus
           neurons.forEach(function (n) {
             var L = LAYERS[n.layer];
             var level;
@@ -4565,7 +2410,6 @@ uv run --python 3.12 python run.py \
               fctx.drawImage(sprite(CORE), n.x - C, n.y - C, C * 2, C * 2);
             }
           });
-          // Travelling pulses with a short fading tail
           pulses.forEach(function (p) {
             var head = Math.min(p.d, p.route.len);
             var spr = sprite(p.hue);
@@ -4599,30 +2443,43 @@ uv run --python 3.12 python run.py \
         }
 
         var lastW = 0, lastH = 0, resizeTimer = 0;
-        function rebuild() {
+        function rebuild(force) {
           var rect = heroEl.getBoundingClientRect();
-          if (Math.round(rect.width) === lastW && Math.abs(Math.round(rect.height) - lastH) < 40) return;
+          if (!force && Math.round(rect.width) === lastW && Math.abs(Math.round(rect.height) - lastH) < 40) return;
           lastW = Math.round(rect.width);
           lastH = Math.round(rect.height);
           build();
           if (!still) {
-            // Warm start so the first painted frame already has life in it
             for (var i = 0; i < 90; i++) step(1 / 30);
           }
           drawFx(performance.now() * 0.001);
         }
-        rebuild();
+        rebuild(true);
         heroEl.classList.add('hero-neurons-ready');
+
+        window.addEventListener('sh-theme-change', function () {
+          palette = getThemePalette();
+          LAYERS = palette.layers;
+          HUES = palette.hues;
+          REPLAY_HUE = palette.replayHue;
+          CORE = palette.core;
+          sprites = {};
+          build();
+          if (!still) {
+            for (var i = 0; i < 45; i++) step(1 / 30);
+          }
+          drawFx(performance.now() * 0.001);
+        });
 
         if ('ResizeObserver' in window) {
           new ResizeObserver(function () {
             clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(rebuild, 150);
+            resizeTimer = setTimeout(function () { rebuild(false); }, 150);
           }).observe(heroEl);
         } else {
           window.addEventListener('resize', function () {
             clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(rebuild, 150);
+            resizeTimer = setTimeout(function () { rebuild(false); }, 150);
           }, { passive: true });
         }
         if ('IntersectionObserver' in window) {
@@ -4643,8 +2500,7 @@ uv run --python 3.12 python run.py \
           else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
         }
         if (document.fonts && document.fonts.ready) {
-          // Web fonts change the copy height; re-lay out once they settle
-          document.fonts.ready.then(function () { lastW = 0; rebuild(); });
+          document.fonts.ready.then(function () { rebuild(true); });
         }
         start();
       }
@@ -4662,11 +2518,11 @@ uv run --python 3.12 python run.py \
 
         // Coordinates matching the main soma & luminous dendritic nodes in neuron_network_hero.webp
         var nodes = [
-          { x: 0.72, y: 0.28, r: 22, phase: 0.0, period: 4.4, color: '110, 231, 183' },
-          { x: 0.89, y: 0.17, r: 13, phase: 0.9, period: 4.4, color: '147, 230, 255' },
-          { x: 0.56, y: 0.72, r: 12, phase: 1.7, period: 5.2, color: '110, 231, 183' },
-          { x: 0.45, y: 0.53, r: 14, phase: 2.5, period: 4.8, color: '252, 217, 122' },
-          { x: 0.85, y: 0.48, r: 11, phase: 3.1, period: 5.6, color: '147, 230, 255' }
+          { x: 0.72, y: 0.28, r: 22, phase: 0.0, period: 4.4, color: '24, 226, 153' },
+          { x: 0.89, y: 0.17, r: 13, phase: 0.9, period: 4.4, color: '68, 174, 255' },
+          { x: 0.56, y: 0.72, r: 12, phase: 1.7, period: 5.2, color: '24, 226, 153' },
+          { x: 0.45, y: 0.53, r: 14, phase: 2.5, period: 4.8, color: '245, 184, 58' },
+          { x: 0.85, y: 0.48, r: 11, phase: 3.1, period: 5.6, color: '68, 174, 255' }
         ];
 
         function resize() {
@@ -4688,7 +2544,7 @@ uv run --python 3.12 python run.py \
             var py = nd.y * H;
             var rad = nd.r * (0.9 + inten * 0.9);
             var g = ctx.createRadialGradient(px, py, 0, px, py, rad);
-            g.addColorStop(0, 'rgba(255, 252, 235, ' + (0.42 * inten) + ')');
+            g.addColorStop(0, 'rgba(250, 248, 245, ' + (0.44 * inten) + ')');
             g.addColorStop(0.4, 'rgba(' + nd.color + ', ' + (0.34 * inten) + ')');
             g.addColorStop(1, 'rgba(' + nd.color + ', 0)');
             ctx.fillStyle = g;
@@ -4744,9 +2600,9 @@ uv run --python 3.12 python run.py \
 
         // Subtle muted cortical area colors for the 13 Allen Atlas areas in ROIs.atlasID
         var areaColors = [
-          '#3B5478', '#335D69', '#4A527A', '#3B5F58', '#565070',
-          '#395770', '#486050', '#585266', '#3A606A', '#4D5B72',
-          '#42566B', '#4F5A62', '#3F526E'
+          '#475569', '#3f5c54', '#52525b', '#3b5952', '#4b5563',
+          '#3f5662', '#475b51', '#57534e', '#3e5960', '#4c5664',
+          '#46545d', '#4f5856', '#44505c'
         ];
 
         // Precompute static offscreen layer of all 6,920 cortical neuron centroids for blazing-fast 60fps
@@ -4783,8 +2639,8 @@ uv run --python 3.12 python run.py \
 
           // Subtle microscopy coordinate vignette
           var vg = bgCtx.createRadialGradient(FW * 0.5, FH * 0.48, Math.min(FW, FH) * 0.08, FW * 0.5, FH * 0.48, Math.max(FW, FH) * 0.62);
-          vg.addColorStop(0, 'rgba(26, 48, 82, 0.34)');
-          vg.addColorStop(1, 'rgba(7, 12, 23, 0)');
+          vg.addColorStop(0, 'rgba(24, 226, 153, 0.06)');
+          vg.addColorStop(1, 'rgba(9, 11, 12, 0)');
           bgCtx.fillStyle = vg;
           bgCtx.fillRect(0, 0, FW, FH);
 
@@ -4801,7 +2657,7 @@ uv run --python 3.12 python run.py \
 
           // Subtle baseline rings for the 300 analyzed cells
           bgCtx.globalAlpha = 0.58;
-          bgCtx.strokeStyle = 'rgba(126, 200, 180, 0.35)';
+          bgCtx.strokeStyle = 'rgba(24, 226, 153, 0.28)';
           bgCtx.lineWidth = 0.9;
           for (var k = 0; k < data.keptIds.length; k++) {
             var id = data.keptIds[k];
@@ -4849,17 +2705,17 @@ uv run --python 3.12 python run.py \
           if (!legendItems) return;
           if (state.mode === 'dff') {
             legendItems.innerHTML =
-              '<span class="fov-swatch"><span class="fov-dot" style="background:#526A8A;"></span>6,620 cortical neighbors</span>' +
-              '<span class="fov-swatch"><span class="fov-dot" style="background:#6EE7B7;"></span>Top 300 analyzed cells (real dF/F glow)</span>';
+              '<span class="fov-swatch"><span class="fov-dot fov-dot-neighbor"></span>6,620 cortical neighbors</span>' +
+              '<span class="fov-swatch"><span class="fov-dot fov-dot-emerald"></span>Top 300 analyzed cells (real dF/F glow)</span>';
           } else if (state.mode === 'spike') {
             legendItems.innerHTML =
-              '<span class="fov-swatch"><span class="fov-dot" style="background:#526A8A;"></span>6,620 cortical neighbors</span>' +
-              '<span class="fov-swatch"><span class="fov-dot" style="background:#FCD97A;"></span>Real OASIS deconvolved spike bursts</span>';
+              '<span class="fov-swatch"><span class="fov-dot fov-dot-neighbor"></span>6,620 cortical neighbors</span>' +
+              '<span class="fov-swatch"><span class="fov-dot fov-dot-amber"></span>Real OASIS deconvolved spike bursts</span>';
           } else {
             legendItems.innerHTML =
-              '<span class="fov-swatch"><span class="fov-dot" style="background:#38BDF8;"></span>PCA #1 positive weight</span>' +
-              '<span class="fov-swatch"><span class="fov-dot" style="background:#F3A594;"></span>PCA #1 negative weight</span>' +
-              '<span class="fov-swatch"><span class="fov-dot" style="background:#6EE7B7;"></span>Live calcium flash</span>';
+              '<span class="fov-swatch"><span class="fov-dot fov-dot-cyan"></span>PCA #1 positive weight</span>' +
+              '<span class="fov-swatch"><span class="fov-dot fov-dot-coral"></span>PCA #1 negative weight</span>' +
+              '<span class="fov-swatch"><span class="fov-dot fov-dot-emerald"></span>Live calcium flash</span>';
           }
         }
 
@@ -4880,9 +2736,9 @@ uv run --python 3.12 python run.py \
             var cid = bgEv[b];
             var bp = project(data.allX[cid], data.allY[cid]);
             var bgGrad = fctx.createRadialGradient(bp.x, bp.y, 0.4, bp.x, bp.y, 6.2);
-            bgGrad.addColorStop(0, 'rgba(186, 230, 253, 0.72)');
-            bgGrad.addColorStop(0.45, 'rgba(96, 184, 240, 0.28)');
-            bgGrad.addColorStop(1, 'rgba(96, 184, 240, 0)');
+            bgGrad.addColorStop(0, 'rgba(68, 174, 255, 0.68)');
+            bgGrad.addColorStop(0.45, 'rgba(68, 174, 255, 0.24)');
+            bgGrad.addColorStop(1, 'rgba(68, 174, 255, 0)');
             fctx.fillStyle = bgGrad;
             fctx.beginPath();
             fctx.arc(bp.x, bp.y, 6.2, 0, Math.PI * 2);
@@ -4907,8 +2763,8 @@ uv run --python 3.12 python run.py \
               var aw = Math.abs(w);
               if (aw > 0.14) {
                 fctx.fillStyle = w >= 0
-                  ? 'rgba(56, 189, 248, ' + (0.24 + aw * 0.56) + ')'
-                  : 'rgba(243, 165, 148, ' + (0.24 + aw * 0.56) + ')';
+                  ? 'rgba(68, 174, 255, ' + (0.26 + aw * 0.56) + ')'
+                  : 'rgba(255, 101, 104, ' + (0.26 + aw * 0.56) + ')';
                 fctx.beginPath();
                 fctx.arc(pt.x, pt.y, 2.2 + aw * 3.8, 0, Math.PI * 2);
                 fctx.fill();
@@ -4920,9 +2776,9 @@ uv run --python 3.12 python run.py \
             if (inten < 0.08) continue;
 
             var rad = state.mode === 'spike' ? (4.5 + inten * 9.5) : (4.0 + inten * 9.0);
-            var glowRgb = state.mode === 'spike' ? '252, 217, 122' : '110, 231, 183';
+            var glowRgb = state.mode === 'spike' ? '245, 184, 58' : '24, 226, 153';
             var grad = fctx.createRadialGradient(pt.x, pt.y, 0.5, pt.x, pt.y, rad);
-            grad.addColorStop(0, 'rgba(255, 254, 240, ' + Math.min(0.96, inten * 1.1) + ')');
+            grad.addColorStop(0, 'rgba(250, 248, 245, ' + Math.min(0.96, inten * 1.1) + ')');
             grad.addColorStop(0.35, 'rgba(' + glowRgb + ', ' + Math.min(0.85, inten * 0.9) + ')');
             grad.addColorStop(1, 'rgba(' + glowRgb + ', 0)');
             fctx.fillStyle = grad;
@@ -4955,13 +2811,13 @@ uv run --python 3.12 python run.py \
             var yBase = topM + (r + 1) * rowH - 3;
 
             // Cell label
-            tctx.fillStyle = '#93A7C4';
-            tctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+            tctx.fillStyle = '#969e9b';
+            tctx.font = '500 10px "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
             tctx.textAlign = 'right';
             tctx.fillText(cidLabel, leftM - 8, yBase - 2);
 
             // Baseline
-            tctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+            tctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
             tctx.lineWidth = 1;
             tctx.beginPath();
             tctx.moveTo(leftM, yBase);
@@ -4969,7 +2825,7 @@ uv run --python 3.12 python run.py \
             tctx.stroke();
 
             // dF/F fluorescence curve
-            tctx.strokeStyle = '#6EE7B7';
+            tctx.strokeStyle = '#18e299';
             tctx.lineWidth = 1.45;
             tctx.beginPath();
             for (var fi = 0; fi < F; fi++) {
@@ -4981,7 +2837,7 @@ uv run --python 3.12 python run.py \
             tctx.stroke();
 
             // Real OASIS spike ticks
-            tctx.strokeStyle = '#FCD97A';
+            tctx.strokeStyle = '#f5b83a';
             tctx.lineWidth = 1.4;
             for (var sf = 0; sf < F; sf++) {
               var srow = ep.sp300[sf];
@@ -5002,7 +2858,7 @@ uv run --python 3.12 python run.py \
 
           // Live synchronized playhead
           var playX = leftM + (state.frameFloat / (F - 1)) * plotW;
-          tctx.strokeStyle = '#FFFFFF';
+          tctx.strokeStyle = '#faf8f5';
           tctx.lineWidth = 1.5;
           tctx.beginPath();
           tctx.moveTo(playX, 2);
@@ -5092,6 +2948,8 @@ uv run --python 3.12 python run.py \
         if (state.playing) rafId = requestAnimationFrame(tick);
       }
 
+      initThemeSwitcher();
+      initMobileNav();
       initHeroNeurons();
       initCloseupPulses();
       if (document.readyState === 'loading') {

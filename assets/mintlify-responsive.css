@@ -1,0 +1,601 @@
+/* ==========================================================================
+   Responsive & Mobile 390px Architectural Rail Polish
+   Loaded after mintlify-tokens.css, mintlify-chrome.css & mintlify-sections.css
+   Ensures zero horizontal overflow, 16px mobile rail gutters, flush emerald
+   rail ticks, 2-column mobile footer, and >= 38px touch targets.
+   ========================================================================== */
+
+/* Prevent any stray horizontal scroll from SVG/table/canvas containers */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Ensure section intros and inline links never overflow narrow columns */
+.section-intro,
+.plain-header,
+.neurons-header-copy,
+.neuron-card,
+.plain-card,
+.method-card,
+.limit-card,
+.diagram-card,
+.diagram-card-white,
+.split-diagram,
+.verdict-box,
+.code-snippet-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Smooth anchor scrolling offset for sticky 65px/64px header */
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+/* ==========================================================================
+   Tablet & Compact Desktop (<= 1120px)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  :root {
+    --rail-pad-x: 28px;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+    margin-inline: 16px;
+  }
+
+  .site-header .header-inner {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  .hero > .container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 16px;
+    border-left: none;
+    border-right: none;
+  }
+
+  .hero-ill-tag {
+    right: 16px;
+  }
+
+  .site-footer > .container {
+    width: calc(100% - 32px);
+    margin-inline: 16px;
+    padding-inline: 28px;
+  }
+}
+
+/* ==========================================================================
+   Mobile Architectural Frame (<= 768px — tuned for 390px x 844px)
+   Matches reference mobile gutters: 16px outer margin + 1px vertical rails
+   and flush 2px x 24px emerald section ticks pinned to x = 16px.
+   ========================================================================== */
+@media (max-width: 768px) {
+  :root {
+    --rail-pad-x: 16px;
+  }
+
+  /* Continuous outer 16px gutters with subtle 1px vertical guide rails */
+  .container {
+    width: calc(100% - 32px);
+    margin-inline: 16px;
+    padding-inline: var(--rail-pad-x);
+    border-left: 1px solid var(--color-border-line);
+    border-right: 1px solid var(--color-border-line);
+  }
+
+  /* Sticky 64px header spans full viewport width with 16px inner padding */
+  .site-header {
+    height: var(--header-height-mobile);
+  }
+
+  .site-header .header-inner {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 16px;
+    border-left: none;
+    border-right: none;
+  }
+
+  /* Hero spans cleanly with 16px gutters and full-bleed atmospheric backdrop */
+  .hero > .container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 16px;
+    padding-top: 28px;
+    padding-bottom: 40px;
+    border-left: none;
+    border-right: none;
+  }
+
+  html.dark .hero-wave-svg {
+    opacity: 0.78;
+  }
+
+  .hero-neuron-veil {
+    background:
+      linear-gradient(
+        180deg,
+        var(--hero-veil-mid) 0%,
+        var(--hero-veil-mid) 36%,
+        var(--hero-veil-soft) 66%,
+        var(--color-background-main) 97%
+      );
+  }
+
+  .hero-ill-tag {
+    display: none;
+  }
+
+  .hero-copy h1 {
+    font-size: 40px;
+    line-height: 44px;
+    letter-spacing: -0.02em;
+    max-width: 100%;
+  }
+
+  .hero-lead {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .hero-actions {
+    margin-top: 20px;
+  }
+
+  h2 {
+    font-size: 28px;
+    line-height: 32px;
+    letter-spacing: -0.72px;
+  }
+
+  .badge-award {
+    height: auto;
+    min-height: 34px;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .hero-meta {
+    margin-top: 18px;
+    padding: 10px 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+  }
+
+  .hero-meta-item {
+    font-size: 12.5px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hero-visual-card {
+    margin-top: 18px;
+    padding: 12px;
+  }
+
+  .hero-schematic-caption {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  /* Section vertical rhythm on mobile */
+  .section > .container {
+    padding-top: 44px;
+    padding-bottom: 64px;
+  }
+
+  .section-tight > .container {
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+
+  /* Keep 2px x 24px emerald rail tick flush on the left rail at x = 16px */
+  .section-head::before,
+  .rail-tick-anchor::before {
+    left: calc(var(--rail-pad-x) * -1 - 1px);
+    top: 6px;
+  }
+
+  .rail-tick-anchor:has(> .eyebrow)::before,
+  .rail-tick-anchor:has(> .neurons-header-copy > .eyebrow)::before,
+  .split-loop.rail-tick-anchor::before {
+    top: 26px;
+  }
+
+  /* On mobile #referee stacks Figure 3 above the heading; pin tick to heading wrapper instead */
+  #referee .split-loop.rail-tick-anchor::before {
+    display: none;
+  }
+
+  #referee .split-loop > div:last-child {
+    position: relative;
+  }
+
+  #referee .split-loop > div:last-child::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--rail-pad-x) * -1 - 1px);
+    top: 26px;
+    width: 2px;
+    height: 24px;
+    background: var(--color-brand);
+    pointer-events: none;
+  }
+
+  .plain-header,
+  .neurons-header,
+  .section-intro,
+  .statement-lead {
+    margin-bottom: 24px;
+  }
+
+  .statement-lead {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  /* Interactive touch targets >= 38px/40px */
+  .mobile-menu-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .mobile-jump-list a {
+    min-height: 42px;
+  }
+
+  .tab-pill {
+    min-height: 40px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .neuron-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .neuron-pill-group {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .neuron-pill-group .n-pill {
+    flex: 1 1 auto;
+    min-height: 38px;
+    height: auto;
+    padding: 8px 10px;
+    font-size: 12px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .neuron-scrubber-row .n-pill {
+    min-height: 38px;
+    min-width: 68px;
+  }
+
+  .neuron-scrubber-row input[type="range"] {
+    min-height: 28px;
+    background: transparent;
+  }
+
+  .neuron-scrubber-row input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--color-border-sub);
+  }
+
+  .neuron-scrubber-row input[type="range"]::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    margin-top: -7px;
+  }
+
+  .neuron-scrubber-row input[type="range"]::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--color-border-sub);
+  }
+
+  .neuron-scrubber-row input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* RIKEN FOV overlay pills: prevent collision on narrow 326px card width */
+  .fov-wrap {
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .fov-canvas {
+    height: 240px;
+  }
+
+  .stage-overlay-pill {
+    max-width: calc(100% - 20px);
+    font-size: 10.5px;
+    padding: 4px 7px;
+  }
+
+  .stage-overlay-right {
+    display: none;
+  }
+
+  .fov-legend-bar {
+    position: static;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    padding: 8px 10px;
+    font-size: 10.5px;
+    gap: 6px;
+  }
+
+  .fov-legend-items {
+    gap: 4px 10px;
+  }
+
+  .traces-box {
+    padding: 10px 12px;
+  }
+
+  .traces-box-head {
+    font-size: 10.5px;
+  }
+
+  /* Cards & visual modules */
+  .plain-card,
+  .neuron-card,
+  .method-card,
+  .limit-card,
+  .split-diagram,
+  .diagram-card,
+  .diagram-card-white {
+    padding: 16px;
+  }
+
+  .method-visual-row {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .method-glyph {
+    width: 48px;
+    height: 48px;
+    padding: 4px;
+  }
+
+  .method-formula {
+    font-size: 11.5px;
+    padding: 9px 10px;
+  }
+
+  /* Tables scroll cleanly inside .table-wrap without expanding page width */
+  .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .research-table th,
+  .research-table td {
+    padding: 9px 10px;
+    font-size: 12.5px;
+  }
+
+  /* Proportional split bars remain legible on narrow viewports */
+  .seg-bar {
+    height: 28px;
+    font-size: 10px;
+  }
+
+  .seg-pre,
+  .seg-task,
+  .seg-post {
+    padding-inline: 4px;
+  }
+
+  /* CTA band & copyable code block */
+  .cta-band-section > .container::after {
+    width: 240px;
+    opacity: 0.48;
+  }
+
+  .cta-actions {
+    gap: 8px;
+  }
+
+  .cta-actions .pill-btn {
+    flex: 1 1 auto;
+  }
+
+  .code-copy-btn {
+    min-height: 30px;
+    height: 30px;
+    padding: 0 12px;
+  }
+
+  .code-snippet {
+    padding: 12px 14px;
+    font-size: 11.5px;
+  }
+
+  /* Footer: clean 16px gutter, 2-column link grid matching mobile reference */
+  .site-footer > .container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 16px;
+    padding-top: 48px;
+    padding-bottom: 32px;
+    border-left: none;
+    border-right: none;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .footer-brand-col,
+  .footer-col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-links a {
+    overflow-wrap: break-word;
+    word-break: break-word;
+    line-height: 1.45;
+  }
+
+  .footer-bottom {
+    margin-top: 32px;
+    padding-top: 20px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 14px;
+  }
+
+  .footer-bottom-meta {
+    display: contents;
+  }
+
+  .footer-license {
+    order: 3;
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .footer-source-link {
+    order: 2;
+    font-size: 12px;
+  }
+
+  .theme-switcher {
+    order: 1;
+    gap: 4px;
+  }
+
+  .theme-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .theme-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Lightbox dialog on mobile */
+  dialog.lightbox {
+    width: calc(100vw - 24px);
+    max-width: 100%;
+    padding: 14px;
+  }
+
+  .lightbox-close {
+    min-height: 38px;
+    height: 38px;
+    padding: 0 14px;
+  }
+}
+
+/* ==========================================================================
+   Compact Phone Refinements (<= 479px — 390px viewport)
+   ========================================================================== */
+@media (max-width: 479px) {
+  .hs-steps {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .hs-pill {
+    font-size: 11.5px;
+    padding: 5px 10px;
+  }
+
+  .hero-actions {
+    gap: 8px;
+  }
+
+  .hero-actions .pill-btn {
+    flex: 1 1 calc(50% - 4px);
+    padding: 0 12px;
+  }
+
+  .hero-tertiary-link {
+    width: 100%;
+    justify-content: flex-start;
+    padding-inline: 2px;
+    height: 38px;
+  }
+
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .kpi-card {
+    padding: 14px;
+  }
+
+  .kpi-card-value {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  /* Keep footer cleanly 2 columns on 390px, with brand and Team & Licences spanning full width */
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
+  }
+
+  .footer-brand-col,
+  .footer-col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-source-link {
+    font-size: 11.5px;
+    gap: 5px;
+  }
+
+  .footer-source-link svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .bar-row {
+    grid-template-columns: 4.5rem 1fr 2.5rem;
+    font-size: 11px;
+  }
+
+  /* When #neurons eyebrow wraps to 2 lines at 390px, align tick to H2 cap-height */
+  #neurons .neurons-header.rail-tick-anchor::before {
+    top: 44px;
+  }
+}
