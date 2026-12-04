@@ -1,0 +1,651 @@
+/* ==========================================================================
+   Mintlify Visual Design System Tokens & Core Primitives
+   Adapted for Shift Happens (ReacDetect) Explainer
+   Measured against live mintlify.com (Desktop 1440px & Mobile 390px)
+   ========================================================================== */
+
+:root {
+  /* --- Font Stacks (Freely Licensed Equivalents) --- */
+  --font-display-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-heading: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* --- Canvas & Surface Backgrounds (Light Mode) --- */
+  --color-background-main: #ffffff;
+  --color-background-primary: #fefdfb;
+  --color-background-secondary: #faf8f5;
+  --color-background-card: #f9f6f3;
+  --color-background-elevated: #ffffff;
+  --color-background-tertiary: #ebe9e6;
+  --color-background-soft: rgba(8, 9, 10, 0.03);
+  --color-background-tile: #faf8f5;
+  --color-background-invert: #08090a;
+  --color-background-invert-hover: #1e2022;
+  --color-background-code: #f3f7f6;
+  --color-border-code: #dbdfde;
+
+  /* --- Text & Foreground Hierarchy (Light Mode) --- */
+  --color-text-main: #08090a;
+  --color-text-invert: #ffffff;
+  --color-text-soft: rgba(8, 9, 10, 0.80);
+  --color-text-sub: rgba(8, 9, 10, 0.60);
+  --color-muted: rgba(8, 9, 10, 0.50);
+  --color-text-tertiary: rgba(8, 9, 10, 0.40);
+  --color-foreground-primary: #121715;
+  --color-foreground-secondary: #485450;
+  --color-foreground-tertiary: #717d79;
+  --color-foreground-muted: #717d79;
+
+  /* --- Hairline Borders & Rails (Light Mode) --- */
+  --color-border-line: #f1f0ee;
+  --color-border-primary: rgba(0, 0, 0, 0.05);
+  --color-border-surface: rgba(8, 9, 10, 0.06);
+  --color-border-secondary: rgba(0, 0, 0, 0.08);
+  --color-border-sub: rgba(8, 9, 10, 0.07);
+  --color-border-soft: rgba(8, 9, 10, 0.16);
+  --color-border-solid: #08090a;
+  --color-rail-dot: rgba(0, 0, 0, 0.14);
+
+  /* --- Brand Emerald & Telemetry Accents (Light Mode) --- */
+  --color-brand: #0c8c5e;
+  --color-brand-vivid: #1fa77a;
+  --color-brand-mint: #18e299;
+  --color-brand-light-mint: #d2f7ea;
+  --color-brand-midnight: #0e1d18;
+  --color-brand-deep: #003723;
+  --color-brand-8: rgba(12, 140, 94, 0.08);
+  --color-brand-10: rgba(12, 140, 94, 0.10);
+  --color-brand-20: rgba(12, 140, 94, 0.22);
+  --color-telemetry-chip-bg: rgba(12, 140, 94, 0.08);
+  --color-status-green: #16a34a;
+
+  /* --- Semantic Accents (Light Mode) --- */
+  --color-accent-blue: #0ea5e9;
+  --color-accent-blue-bg: rgba(14, 165, 233, 0.09);
+  --color-accent-lime: #84cc16;
+  --color-accent-orange: #c27803;
+  --color-accent-orange-bg: rgba(235, 148, 17, 0.11);
+  --color-accent-purple: #9333ea;
+  --color-error: #dc2626;
+  --color-error-bg: rgba(220, 38, 38, 0.08);
+
+  /* --- Legacy Token Aliases (for any residual inline styles) --- */
+  --background: var(--color-background-main);
+  --foreground: var(--color-text-main);
+  --card: var(--color-background-card);
+  --card-foreground: var(--color-text-main);
+  --muted: var(--color-background-secondary);
+  --muted-foreground: var(--color-text-sub);
+  --border: var(--color-border-sub);
+  --ring: var(--color-brand);
+  --blue-700: var(--color-brand);
+  --blue-800: var(--color-brand-deep);
+  --blue-500: var(--color-accent-blue);
+  --blue-50: var(--color-accent-blue-bg);
+  --blue-100: var(--color-accent-blue-bg);
+  --blue-200: var(--color-border-sub);
+  --green-50: var(--color-brand-8);
+  --green-100: var(--color-brand-10);
+  --green-300: var(--color-brand-20);
+  --green-600: var(--color-brand);
+  --green-700: var(--color-brand);
+  --green-800: var(--color-brand);
+  --yellow-50: var(--color-accent-orange-bg);
+  --yellow-100: var(--color-accent-orange-bg);
+  --yellow-200: rgba(235, 148, 17, 0.24);
+  --yellow-700: var(--color-accent-orange);
+  --orange-50: var(--color-error-bg);
+  --orange-100: var(--color-error-bg);
+  --orange-600: var(--color-error);
+  --orange-700: var(--color-error);
+  --cream-50: var(--color-background-secondary);
+  --cream-200: var(--color-border-line);
+
+  /* --- Radii (Mintlify Architectural Micro-Radius System) --- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+
+  /* --- Layout & Rail Geometry --- */
+  --container-rail: 1088px;
+  --rail-pad-x: 40px;
+  --bento-pad-x: 16px;
+  --header-height-desktop: 65px;
+  --header-height-mobile: 64px;
+  --grid-gap: 16px;
+  --measure: 64ch;
+
+  /* --- Motion --- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+
+  /* --- Figure paper stage (keeps light matplotlib charts crisp in both themes) --- */
+  --figure-paper-bg: #ffffff;
+  --figure-paper-border: rgba(8, 9, 10, 0.06);
+  --svg-stage-bg: #ffffff;
+  --svg-ink: #08090a;
+  --svg-muted: #485450;
+  --svg-grid: #e5e7eb;
+}
+
+/* ==========================================================================
+   Dark Mode (Default Mintlify Obsidian Palette)
+   ========================================================================== */
+html.dark {
+  color-scheme: dark;
+
+  --color-background-main: #08090a;
+  --color-background-primary: #0a0b0f;
+  --color-background-secondary: #111216;
+  --color-background-card: #0f0f12;
+  --color-background-elevated: #141519;
+  --color-background-tertiary: #1c1f22;
+  --color-background-soft: rgba(255, 255, 255, 0.04);
+  --color-background-tile: rgba(255, 255, 255, 0.03);
+  --color-background-invert: #ffffff;
+  --color-background-invert-hover: #eaeaea;
+  --color-background-code: #151819;
+  --color-border-code: #222526;
+
+  --color-text-main: #ffffff;
+  --color-text-invert: #08090a;
+  --color-text-soft: rgba(255, 255, 255, 0.78);
+  --color-text-sub: rgba(255, 255, 255, 0.60);
+  --color-muted: rgba(255, 255, 255, 0.50);
+  --color-text-tertiary: rgba(255, 255, 255, 0.42);
+  --color-foreground-primary: #faf8f5;
+  --color-foreground-secondary: #d9d7d4;
+  --color-foreground-tertiary: #cfcdca;
+  --color-foreground-muted: #969e9b;
+
+  --color-border-line: #1e1f21;
+  --color-border-primary: rgba(255, 255, 255, 0.07);
+  --color-border-surface: rgba(255, 255, 255, 0.06);
+  --color-border-secondary: rgba(255, 255, 255, 0.11);
+  --color-border-sub: rgba(255, 255, 255, 0.07);
+  --color-border-soft: rgba(255, 255, 255, 0.18);
+  --color-border-solid: #ffffff;
+  --color-rail-dot: rgba(255, 255, 255, 0.13);
+
+  --color-brand: #18e299;
+  --color-brand-vivid: #18e299;
+  --color-brand-8: rgba(24, 226, 153, 0.08);
+  --color-brand-10: rgba(24, 226, 153, 0.11);
+  --color-brand-20: rgba(24, 226, 153, 0.22);
+  --color-telemetry-chip-bg: rgba(26, 166, 128, 0.10);
+  --color-status-green: #18e299;
+
+  --color-accent-blue: #44aeff;
+  --color-accent-blue-bg: rgba(68, 174, 255, 0.10);
+  --color-accent-lime: #baff24;
+  --color-accent-orange: #f5b83a;
+  --color-accent-orange-bg: rgba(235, 148, 17, 0.12);
+  --color-accent-purple: #d87cff;
+  --color-error: #ff6568;
+  --color-error-bg: rgba(255, 101, 104, 0.10);
+
+  --figure-paper-bg: #faf8f5;
+  --figure-paper-border: rgba(255, 255, 255, 0.09);
+  --svg-stage-bg: #0c0d10;
+  --svg-ink: #faf8f5;
+  --svg-muted: #969e9b;
+  --svg-grid: #1e2024;
+}
+
+/* ==========================================================================
+   Base Reset & Mintlify Typography Discipline (Weights 400 & 500 ONLY)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--color-background-main);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background-main);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  transition: background-color var(--duration-base) var(--ease-standard),
+              color var(--duration-base) var(--ease-standard);
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-brand);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard),
+              opacity var(--duration-fast) var(--ease-standard);
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+strong, b {
+  font-weight: 500;
+  color: var(--color-text-main);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-background-invert);
+  color: var(--color-text-invert);
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+  transform: translateY(-100px);
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  margin-top: 0;
+  color: var(--color-foreground-primary);
+}
+
+h1 {
+  font-family: var(--font-display-serif);
+  font-size: clamp(2.5rem, 4vw, 3.125rem); /* 40px -> 50px */
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--color-text-main);
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem); /* 28px -> 36px */
+  font-weight: 500;
+  line-height: 1.11;
+  letter-spacing: -0.02em;
+  color: var(--color-text-main);
+  margin-bottom: 14px;
+}
+
+html.dark h2 {
+  color: var(--color-foreground-primary);
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px */
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--color-text-main);
+  margin-bottom: 8px;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-text-main);
+  margin-bottom: 6px;
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--color-text-sub);
+  line-height: 1.55;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+.measure-center {
+  max-width: var(--measure);
+}
+
+.muted {
+  color: var(--color-text-sub);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mintlify Two-Tone Editorial Headline Helper */
+.h2-muted {
+  display: block;
+  color: var(--color-text-sub);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Architectural 1088px Rail Container & Section Dividers
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-rail);
+  margin-inline: auto;
+  padding-inline: var(--rail-pad-x);
+  border-left: 1px solid var(--color-border-line);
+  border-right: 1px solid var(--color-border-line);
+  position: relative;
+}
+
+.section,
+.section-tight {
+  position: relative;
+  border-bottom: 1px solid var(--color-border-line);
+  background: var(--color-background-main);
+}
+
+.section > .container {
+  padding-top: 64px;
+  padding-bottom: 104px;
+}
+
+.section-tight > .container {
+  padding-top: 56px;
+  padding-bottom: 88px;
+}
+
+/* Grid children shrink cleanly */
+.split-2 > *,
+.split-2-even > *,
+.split-loop > *,
+.cta-grid > *,
+.neurons-layout > *,
+.plain-grid > *,
+.pillar-grid > *,
+.limits-grid > *,
+.compare-grid > *,
+.pipeline-steps > *,
+.referee-grid > *,
+.kpi-strip > *,
+.footer-grid > * {
+  min-width: 0;
+}
+
+/* Neutralize legacy pastel bands into Mintlify architectural sections */
+.band-cream,
+.band-blue,
+.band-yellow,
+.band-green {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.band-boxed {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* ==========================================================================
+   Mintlify Signature 2px x 24px Emerald Rail Tick & Eyebrow
+   ========================================================================== */
+.section-head {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.section-head::before,
+.rail-tick-anchor::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--rail-pad-x) * -1 - 1px);
+  top: 8px;
+  width: 2px;
+  height: 24px;
+  background: var(--color-brand);
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-foreground-muted);
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   Mintlify Architectural Micro-Radius Buttons (4px, NOT Pills)
+   ========================================================================== */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-fast) var(--ease-standard),
+              opacity var(--duration-fast) var(--ease-standard);
+}
+
+.pill-btn:hover {
+  opacity: 1;
+}
+
+.pill-btn .arrow {
+  display: inline-block;
+  font-size: 14px;
+  opacity: 0.72;
+  transition: transform var(--duration-fast) var(--ease-standard),
+              opacity var(--duration-fast) var(--ease-standard);
+}
+
+.pill-btn:hover .arrow {
+  transform: translateX(2px);
+  opacity: 1;
+}
+
+.pill-btn-primary {
+  background: var(--color-background-invert);
+  color: var(--color-text-invert);
+  border-color: transparent;
+}
+
+.pill-btn-primary:hover {
+  background: var(--color-background-invert-hover);
+  color: var(--color-text-invert);
+}
+
+.pill-btn-outline {
+  background: var(--color-background-main);
+  color: var(--color-text-main);
+  border-color: var(--color-border-sub);
+}
+
+.pill-btn-outline:hover {
+  background: var(--color-background-soft);
+  border-color: var(--color-border-soft);
+  color: var(--color-text-main);
+}
+
+.pill-btn-sm {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+/* Inline Emerald Link CTA ("See the data >") */
+.mint-link-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-brand);
+  text-decoration: none;
+}
+
+.mint-link-cta:hover {
+  opacity: 0.82;
+}
+
+/* ==========================================================================
+   Telemetry Badges & Metadata Chips (2px / 4px radius, Mono Digits)
+   ========================================================================== */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--color-border-sub);
+  background: var(--color-background-soft);
+  color: var(--color-text-soft);
+}
+
+.badge-award {
+  padding: 4px 4px 4px 10px;
+  height: 34px;
+  border-radius: var(--radius-xs);
+  background: var(--color-background-main);
+  border: 1px solid var(--color-border-sub);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-text-soft);
+  gap: 8px;
+}
+
+.badge-award-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-xs);
+  background: var(--color-telemetry-chip-bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-brand);
+}
+
+.badge-white {
+  background: var(--color-background-main);
+  border-color: var(--color-border-sub);
+  color: var(--color-text-soft);
+}
+
+.badge-green {
+  background: var(--color-brand-8);
+  border-color: var(--color-brand-20);
+  color: var(--color-brand);
+}
+
+.badge-blue {
+  background: var(--color-accent-blue-bg);
+  border-color: rgba(68, 174, 255, 0.24);
+  color: var(--color-accent-blue);
+}
+
+.badge-orange {
+  background: var(--color-error-bg);
+  border-color: rgba(255, 101, 104, 0.24);
+  color: var(--color-error);
+}
+
+.badge-muted {
+  background: var(--color-background-soft);
+  border-color: var(--color-border-sub);
+  color: var(--color-text-sub);
+}
+
+/* Live emerald pulse dot */
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-status-green);
+  box-shadow: 0 0 0 3px var(--color-brand-10);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
